@@ -5,14 +5,14 @@ import tempfile
 import time
 from pathlib import Path
 
-os.environ.update(DATOS=tempfile.mkdtemp(), PERMITIDOS="ana", URL="http://testserver", GEMINI_API_KEY="x",
-                  ZERNIO_API_KEY="x", ZERNIO_CUENTA="c1", LIMITE_MES="3", MODELO="m")
+os.environ.update(DATOS=tempfile.mkdtemp(), PERMITIDOS="ana", URL="http://testserver", IA="gemini", IA_CLAVE="x",
+                  ZERNIO_API_KEY="x", ZERNIO_CUENTA="c1", LIMITE_MES="3", IA_MODELO="m")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import httpx  # noqa: E402
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from poso import cola, config, db, ia, video, web, zernio  # noqa: E402
+from poso import asistente, cola, config, db, ia, material, motores, video, web, zernio  # noqa: E402
 
 FICHA = dict(titulo="Arroz", idea="Reposa el arroz diez minutos.", caja="Recetas", puntos=["200 g de arroz"], tarea="Hacer arroz",
              gancho="", estructura="", imagen="", igual_que="")
@@ -34,6 +34,8 @@ def mundo(monkeypatch):
     m = dict(conv=dict(id="cv1", participantId="p1", participantUsername="ana"), mensajes=[], enviados=[], leidas=[], otras=[])
 
     def api(metodo, ruta, **k):
+        # Zernio da un 400 con cualquier campo que no conoce
+        assert set(k.get("params", {})) <= {"accountId", "platform", "updatedSince", "limit", "cursor", "sort"}
         if metodo == "POST":
             m["enviados"].append(k["json"]["message"])
             return {}
@@ -165,9 +167,10 @@ def test_gemini(monkeypatch, tmp_path):
     f = ia.ficha(v, "d", "n", [("aa", "otra")])
     assert f["caja"] in config.CAJAS and f["igual_que"] == ""
     assert pedidos[-1][0] == "DELETE"
-    monkeypatch.setattr(httpx, "request", lambda *a, **k: httpx.Response(429, text="cuota"))
-    with pytest.raises(ia.Espera):
-        ia.ficha(None, "d", "n", [])
+    for mala in (httpx.Response(429, text="cuota"), httpx.Response(400, json=dict(error=dict(message="API key not valid.")))):
+        monkeypatch.setattr(httpx, "request", lambda *a, r=mala, **k: r)
+        with pytest.raises(ia.Espera):
+            ia.ficha(None, "d", "n", [])
 
 
 def test_web_y_mcp(mundo, monkeypatch):
@@ -208,3 +211,86 @@ def test_web_y_mcp(mundo, monkeypatch):
     with db.conectar() as con:
         db.ajuste(con, "inicio", "1999-01-01T00:00:00.000Z")
     assert [r["clave"] for r in vuelta()] == ["ig:AAAAA9"]
+
+
+def motor(monkeypatch, nombre, modelo="m"):
+    monkeypatch.setattr(config, "IA", nombre)
+    monkeypatch.setattr(config, "MODELO", modelo)
+    monkeypatch.setattr(material, "de", lambda ruta: ([b"foto"], "hola"))
+
+
+def test_claude_y_compatibles(monkeypatch):
+    pedidos, respuestas = [], []
+
+    def pide(metodo, url, headers, timeout, json):
+        pedidos.append((url, headers, json))
+        return respuestas.pop(0)
+    monkeypatch.setattr(httpx, "request", pide)
+    motor(monkeypatch, "claude")
+    texto = dict(type="text", text=json.dumps(FICHA))
+    respuestas += [httpx.Response(200, json=dict(stop_reason="end_turn", content=[dict(type="thinking", thinking=""), texto])),
+                   httpx.Response(200, json=dict(stop_reason="refusal", content=[]))]
+    assert ia.ficha(Path("v.mp4"), "d", "n", [])["caja"] == "Recetas"
+    contenido = pedidos[0][2]["messages"][0]["content"]
+    assert contenido[0]["type"] == "image" and "hola" in contenido[1]["text"] and pedidos[0][1]["x-api-key"] == "x"
+    with pytest.raises(ia.Rechazo):
+        ia.ficha(None, "d", "n", [])
+
+    motor(monkeypatch, "openrouter")
+    vale = httpx.Response(200, json=dict(choices=[dict(message=dict(content="Claro:\n```json\n" + json.dumps(FICHA) + "\n```"))]))
+    respuestas += [httpx.Response(404, text="no image support"), vale]   # sin imágenes, a la segunda
+    pedidos.clear()
+    assert ia.ficha(Path("v.mp4"), "d", "n", [])["titulo"] == "Arroz"
+    assert isinstance(pedidos[0][2]["messages"][0]["content"], list) and isinstance(pedidos[1][2]["messages"][0]["content"], str)
+    respuestas += [httpx.Response(429, text="cuota")]
+    with pytest.raises(ia.Espera):
+        ia.ficha(Path("v.mp4"), "d", "n", [])
+
+
+def test_programas(monkeypatch, tmp_path):
+    for nombre in ("claude", "codex", "opencode"):
+        resultado = json.dumps(dict(type="result", is_error=False, result=json.dumps(FICHA)), separators=(",", ":")) if nombre == "claude" else json.dumps(FICHA)
+        f = tmp_path / nombre
+        f.write_text(f"#!{sys.executable}\nimport os, sys\nsys.stdin.read()\n"
+                     f"assert 'IA_CLAVE' not in os.environ and 'ZERNIO_API_KEY' not in os.environ\nprint({resultado!r})\n")
+        f.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    for nombre in ("claude-code", "codex", "opencode-app"):
+        motor(monkeypatch, nombre, "")
+        assert not motores.problema() and ia.ficha(Path("v.mp4"), "d", "n", [])["titulo"] == "Arroz"
+    monkeypatch.setattr(config, "PERMITIDOS", {"*"})
+    assert "personal" in motores.problema()
+    (tmp_path / "opencode").write_text("#!/bin/sh\nexit 1\n")
+    with pytest.raises(ia.Espera):
+        ia.ficha(None, "d", "n", [])
+
+
+def test_asistente_guarda(monkeypatch, tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("# nota\nIA=gemini\nPUERTO=9000\n")
+    monkeypatch.setattr(asistente, "ENV", env)
+    asistente.guardar(IA="ollama", IA_MODELO="m\nPUERTO=1")
+    assert env.read_text() == "# nota\nIA=ollama\nPUERTO=9000\nIA_MODELO=m PUERTO=1\n" and env.stat().st_mode & 0o77 == 0
+
+
+def test_se_puede_leer_el_audio(tmp_path):
+    """Las versiones de av y faster-whisper instaladas se entienden: si no, no habría transcripción."""
+    import wave
+    audio = pytest.importorskip("faster_whisper.audio")
+    with wave.open(str(tmp_path / "a.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(b"\0\0" * 16000)
+    assert abs(len(audio.decode_audio(str(tmp_path / "a.wav"))) - 16000) < 200
+
+
+def test_asistente_usuarios_y_direccion(monkeypatch):
+    dicho = iter(["ana perez", "@Ana, ", "n", "@ana,luis.g", ""])
+    monkeypatch.setattr("builtins.input", lambda *_: next(dicho))
+    assert asistente._usuarios() == "ana,luis.g"
+    monkeypatch.setattr(config, "URL", "http://localhost:8472")
+    monkeypatch.setattr(asistente, "_tailscale", lambda: "https://pc.x.ts.net:8472")
+    assert asistente._direccion() == "https://pc.x.ts.net:8472"
+    monkeypatch.setattr(asistente, "_tailscale", lambda: "")
+    assert asistente._direccion() == "http://localhost:8472"

@@ -1,0 +1,24 @@
+# Lo maneja ./servidor.sh
+name: poso
+services:
+  poso:
+    build: .
+    user: "${PUID:-1000}:${PGID:-1000}"
+    restart: unless-stopped
+    volumes:
+      - ./datos:/app/datos
+      - ./.env:/app/.env
+      - ./plantilla.toml:/app/plantilla.toml:ro
+    mem_limit: 1500m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:${PUERTO:-8472}:${PUERTO:-8472}"]
+  https:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMINIO:-localhost} --to poso:${PUERTO:-8472}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+volumes:
+  caddy:

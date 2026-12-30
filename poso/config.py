@@ -1,18 +1,27 @@
-"""Ajustes: `.env` (claves) y `plantilla.toml` (cajas y acciones)."""
+"""Ajustes: `.env` o variables del sistema, que mandan sobre él, y `plantilla.toml` (cajas y acciones)."""
 import os
 import tomllib
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+PROPIAS = {"IA_CLAVE", "ZERNIO_API_KEY"}   # no se pasan a ningún otro programa
+DEL_ARCHIVO: set[str] = set()
 if (RAIZ / ".env").is_file():
     for linea in (RAIZ / ".env").read_text(encoding="utf-8").splitlines():
         clave, igual, valor = linea.partition("=")
         if igual and not clave.lstrip().startswith("#"):
-            os.environ.setdefault(clave.strip(), valor.strip().strip("\"'"))
+            if clave.strip() not in os.environ:
+                DEL_ARCHIVO.add(clave.strip())
+                os.environ[clave.strip()] = valor.strip().strip("\"'")
 
 DATOS = Path(os.environ.get("DATOS") or RAIZ / "datos")
-GEMINI = os.environ.get("GEMINI_API_KEY", "")
-MODELO = os.environ.get("MODELO") or "gemini-3.5-flash-lite"
+IA = os.environ.get("IA", "").strip().lower()
+CLAVE = os.environ.get("IA_CLAVE", "")
+MODELO = os.environ.get("IA_MODELO", "")
+URL_IA = os.environ.get("IA_URL", "")
+ESCUCHA = os.environ.get("ESCUCHA") or "127.0.0.1"
+COMO = os.environ.get("COMO") or "python3 empezar.py"   # el comando que ve la gente en los avisos
+WHISPER = os.environ.get("WHISPER") or "small"
 ZERNIO = os.environ.get("ZERNIO_API_KEY", "")
 CUENTA = os.environ.get("ZERNIO_CUENTA", "")
 PERMITIDOS = {p.strip().lstrip("@").lower() for p in os.environ.get("PERMITIDOS", "").split(",") if p.strip()}

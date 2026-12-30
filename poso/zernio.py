@@ -99,7 +99,7 @@ def _conversacion(con, conv: dict, inicio: str) -> None:
     nuevos, cursor = [], None
     inicio = max(inicio, db.borrado(con, conv["participantId"]))
     for _ in range(10):
-        params = {"sort": "sent-desc", "limit": 50, "view": "full", **({"cursor": cursor} if cursor else {})}
+        params = {"sort": "sent-desc", "limit": 50, **({"cursor": cursor} if cursor else {})}
         pagina = _api("GET", f"/conversations/{conv['id']}/messages", params=params)
         for m in pagina["data"]:
             if str(m.get("sentAt") or m["createdAt"]) < inicio or con.execute(

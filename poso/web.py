@@ -1,4 +1,5 @@
 """La web: un buzón por persona. Se entra con el enlace secreto que llega por DM."""
+import html
 import json
 import re
 from urllib.parse import urlsplit
@@ -6,7 +7,7 @@ from urllib.parse import urlsplit
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
-from . import config, db, mcp, video
+from . import config, db, mcp, motores, video
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 SEGURO = config.URL.startswith("https://")
@@ -73,8 +74,13 @@ def datos(con, uid: str) -> dict:
                 cajas=list(config.CAJAS), acciones=config.ACCIONES, limite=config.LIMITE_MES, usados=db.usados(con, uid))
 
 
+def _ia() -> str:
+    m = motores.MOTORES.get(config.IA)
+    return html.escape(urlsplit(config.URL_IA).hostname or "La IA" if config.URL_IA else m.titulo.split(",")[0] if m else "La IA")
+
+
 def pagina(nombre: str, codigo: int = 200) -> HTMLResponse:
-    return HTMLResponse((WEB / nombre).read_text(encoding="utf-8"), codigo)
+    return HTMLResponse((WEB / nombre).read_text(encoding="utf-8").replace("{{IA}}", _ia()), codigo)
 
 
 @app.get("/")
