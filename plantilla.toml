@@ -1,0 +1,12 @@
+# La plantilla: qué cajas hay y qué se saca de un vídeo en cada una. Cámbialo y reinicia Poso.
+idioma = "español"
+
+[cajas]
+Ideas = "la idea de producto o negocio, para quién es y cómo se podría probar"
+Conocimiento = "lo que enseña, explicado para poder aplicarlo"
+Lifestyle = "el hábito o plan, y cómo empezar"
+Recetas = "ingredientes con cantidades, pasos en orden y tiempos"
+
+# Acciones propias, además de Vídeo, Skill y Tarea. {reel} se cambia por lo que dice el vídeo.
+# [acciones]
+# "Lista de la compra" = "Haz la lista de la compra para dos personas con esta receta:\n\n{reel}"
