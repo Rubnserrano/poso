@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from poso import asistente, cola, config, db, ia, material, motores, video, web, zernio  # noqa: E402
 
-FICHA = dict(titulo="Arroz", idea="Reposa el arroz diez minutos.", caja="Recetas", puntos=["200 g de arroz"], tarea="Hacer arroz",
+FICHA = dict(titulo="Arroz", idea="Reposa el arroz diez minutos.", caja="Código", puntos=["200 g de arroz"], tarea="Hacer arroz",
              gancho="", estructura="", imagen="", igual_que="")
 ORIGEN = {"Origin": "http://testserver"}
 
@@ -186,7 +186,7 @@ def test_web_y_mcp(mundo, monkeypatch):
     assert "</script><b>" not in c.get("/").text
     d = c.get("/api/datos").json()
     assert d["reels"][0]["idea"] == FICHA["idea"] and not otro.get("/api/datos").json()["reels"]
-    e = dict(dec={ident: dict(c="aprender", amb="Recetas")}, hist=[ident], cola=[], ambs=["Recetas"], propios=[], producto="")
+    e = dict(dec={ident: dict(c="aprender", amb="Código")}, hist=[ident], cola=[], ambs=["Código"], propios=[], producto="")
     assert c.post("/api/estado", json=dict(rev=0, estado=e)).status_code == 403
     assert c.post("/api/estado", json=dict(rev=0, estado=e), headers=ORIGEN).json() == dict(rev=1)
     assert c.post("/api/estado", json=dict(rev=0, estado=e), headers=ORIGEN).status_code == 409
@@ -200,7 +200,7 @@ def test_web_y_mcp(mundo, monkeypatch):
     assert len(pide(ruta, "tools/list").json()["result"]["tools"]) == 3
     t = pide(ruta, "tools/call", name="buscar_guardado", arguments=dict(texto="ARROZ")).json()["result"]["content"][0]["text"]
     r = json.loads(t)
-    assert r["total"] == 1 and r["reels"][0]["caja"] == "Recetas" and r["reels"][0]["gancho"] == "Empieza por el final"
+    assert r["total"] == 1 and r["reels"][0]["caja"] == "Código" and r["reels"][0]["gancho"] == "Empieza por el final"
     usa = lambda n, **a: json.loads(pide(ruta, "tools/call", name=n, arguments=a).json()["result"]["content"][0]["text"])  # noqa: E731
     hoy = db.ahora()[:10]
     assert usa("buscar_guardado", desde=hoy, hasta=hoy)["total"] == 1 and usa("buscar_guardado", hasta="2020-01-01")["total"] == 0
@@ -244,7 +244,7 @@ def test_claude_y_compatibles(monkeypatch):
     respuestas += [httpx.Response(200, json=dict(stop_reason="end_turn", content=[dict(type="thinking", thinking=""), texto])),
                    httpx.Response(200, json=dict(stop_reason="refusal", content=[]))]
     f = ia.ficha(Path("v.mp4"), "d", "n", [])
-    assert f["caja"] == "Recetas" and f["voz"] == "hola"
+    assert f["caja"] == "Código" and f["voz"] == "hola"
     contenido = pedidos[0][2]["messages"][0]["content"]
     assert contenido[0]["type"] == "image" and "hola" in contenido[1]["text"] and pedidos[0][1]["x-api-key"] == "x"
     with pytest.raises(ia.Rechazo):
@@ -327,7 +327,7 @@ def test_encargos(mundo, monkeypatch):
     c.get("/b/" + llave())
     otro.get("/b/" + llave(uid="p2"))
     ident = c.get("/api/datos").json()["reels"][0]["id"]
-    accion = config.BOTONES["Recetas"][0]
+    accion = config.BOTONES["Código"][0]
     pide = lambda quien=c, **d: quien.post("/api/hacer", json=dict(dict(id=ident, accion=accion), **d), headers=ORIGEN).status_code  # noqa: E731
     hecho = lambda: c.get("/api/datos").json()["reels"][0]["hecho"][accion]  # noqa: E731
 

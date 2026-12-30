@@ -33,7 +33,7 @@ Pega la clave, elige la cuenta que recibe los reels y escribe tu usuario de Inst
 
 Arranca con `python3 empezar.py` y comparte un reel con la cuenta de tu Poso, como con cualquier amigo. Te contesta con tu enlace.
 
-- Lo que escribas justo después del reel («para el domingo») se guarda como nota.
+- Lo que escribas justo después del reel («para la web nueva») se guarda como nota.
 - Si pierdes el enlace, escríbele «enlace».
 - A quien no esté en tu lista ni se le abre la conversación ni se le contesta.
 
@@ -49,7 +49,7 @@ git clone https://github.com/rubnserrano/poso && cd poso
 
 El primero pone el HTTPS y te da tu enlace. El segundo enciende los DMs. No lo tengas a la vez en tu ordenador con la misma cuenta: contestarían los dos.
 
-Con el servidor también puedes ir a **Lo que sé**, pulsar **Conectar con tu IA** y preguntarle a tu Claude o a tu ChatGPT por lo que guardaste.
+Con el servidor también puedes ir a **Lo que sé**, pulsar **Conectar con tu IA** y preguntarle a tu Claude o a tu ChatGPT por lo que guardaste. Con Claude Code [no hace falta servidor](configurar.md#conectar-tu-ia-al-buzón).
 
 Si lo vas a abrir a más gente, lee antes [esto](configurar.md#antes-de-abrirlo-a-otras-personas).
 

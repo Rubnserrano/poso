@@ -23,18 +23,20 @@ Para probarla con un vídeo: `python3 empezar.py probar URL`
 
 ## Las cajas
 
-Están en `plantilla.toml`: qué se saca del vídeo en cada una, qué botones tiene y qué se le pide a la IA con cada botón. Por ejemplo, para estudiar:
+Están en `plantilla.toml`: qué se saca del vídeo en cada una, qué botones tiene y qué se le pide a la IA con cada botón. Por ejemplo, para estudiar y para cocinar:
 
 ```toml
 [cajas]
 Temario = "el concepto, su definición y un ejemplo"
-Técnicas = "la técnica de estudio y cómo aplicarla"
+Recetas = "ingredientes con cantidades, pasos en orden y tiempos"
 
 [botones]
 Temario = ["Tarjetas"]
+Recetas = ["Lista de la compra"]
 
 [acciones]
 "Tarjetas" = "Haz diez tarjetas de pregunta y respuesta con esto:\n\n{reel}"
+"Lista de la compra" = "Haz la lista de la compra: una casilla por ingrediente, con su cantidad.\n\n{reel}"
 ```
 
 ## DMs de Instagram
@@ -59,13 +61,17 @@ La primera orden pregunta la IA, pone el HTTPS y da tu enlace; Poso vuelve a arr
 
 ## Conectar tu IA al buzón
 
-En «Lo que sé», «Conectar con tu IA» crea una dirección MCP secreta y de solo lectura para Claude o ChatGPT. Hace falta que Poso esté en una dirección pública con HTTPS.
+En «Lo que sé», «Conectar con tu IA» crea una dirección MCP secreta y de solo lectura.
+
+- **Claude Code**, con Poso en tu ordenador o en un servidor: `claude mcp add --transport http poso TU-DIRECCIÓN`
+- **Claude o ChatGPT en la web o el móvil:** Poso tiene que estar en una dirección pública con HTTPS.
 
 De cada reel que te quedas ve la idea, los puntos, el gancho, la estructura, la imagen, tu nota, la fecha y lo que se dice. Puedes pedirle:
 
+- «Aplica a esta web la animación que guardé ayer.»
 - «¿Qué guardé este mes?»
 - «Busca los mejores ganchos que he guardado y dime qué tienen en común.»
-- «Hazme un guion con lo que funciona en mis vídeos de cocina.»
+- «Hazme un guion con lo que funciona en los vídeos que he guardado.»
 
 ## Antes de abrirlo a otras personas
 

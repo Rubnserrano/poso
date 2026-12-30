@@ -109,7 +109,7 @@ def ficha(ruta: Path | None, descripcion: str, dm: str, ideas: list[tuple[str, s
 
 
 def hacer(encargo: str, f: dict, descripcion: str, dm: str, extra: str) -> str:
-    """Lo que pide un botón (la lista de la compra, un guion…), con lo que ya se sabe del reel: no vuelve a ver el vídeo."""
+    """Lo que pide un botón (un guion, un encargo para tu proyecto…), con lo que ya se sabe del reel: no vuelve a ver el vídeo."""
     reel = json.dumps(dict({k: v for k, v in f.items() if k not in ("voz", "igual_que") and v}, descripcion=descripcion,
                            transcripcion=f.get("voz", ""), nota_de_la_persona=dm), ensure_ascii=False)
     pide = f"""{encargo.replace("{reel}", "El reel está más abajo.")}

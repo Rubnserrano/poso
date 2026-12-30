@@ -1,8 +1,10 @@
 # Poso
 
-**Guardas reels y no los vuelves a ver.** Mándaselos a Poso por DM, decide en cinco segundos y se queda la idea.
+**Guardas reels y no los vuelves a ver.** Te mandas el reel por mensaje a otra cuenta, la de tu Poso. Él lo ve y te saca la idea, y tú decides en cinco segundos.
 
-[![Ver el vídeo de Poso, 30 segundos](docs/portada.jpg)](docs/poso.mp4)
+[![Ver el vídeo de Poso, 43 segundos](docs/portada.jpg)](docs/poso.mp4)
+
+<sub>Voz generada con IA (ElevenLabs).</sub>
 
 ## Empezar
 
@@ -27,7 +29,7 @@ En Windows: `py empezar.py`
 
 **4. Pulsa «Añadir reel»** y pega un enlace de Instagram, TikTok o YouTube Shorts.
 
-**5. Decide:** Fuera, Aprender o Hacer. Si eliges Hacer, Poso te prepara la lista de la compra, los pasos o un guion.
+**5. Decide:** Fuera, Aprender o Hacer. Si eliges Hacer, Poso te prepara el encargo para tu proyecto, un guion o la forma de probar la idea.
 
 Si tienes Claude Code, Codex u OpenCode con la sesión iniciada, no hace falta ninguna clave. También vale una de Gemini, Claude, OpenAI, OpenCode u OpenRouter, o un modelo tuyo con Ollama.
 
@@ -36,9 +38,12 @@ Si tienes Claude Code, Codex u OpenCode con la sesión iniciada, no hace falta n
 | Quiero | Cómo |
 |---|---|
 | Mandar los reels por DM y verlos en el móvil | [Guía, 10 minutos](docs/guia.md) |
+| Usar lo que guardas desde Claude Code, Claude o ChatGPT | [Conéctalo por MCP](docs/configurar.md#conectar-tu-ia-al-buzón) |
 | Tenerlo siempre encendido | [En un servidor](docs/guia.md#3-siempre-encendido) |
 | Otras cajas: estudio, trabajo, lo que sea | Cambia [`plantilla.toml`](plantilla.toml) y reinicia |
 | Todos los ajustes | [docs/configurar.md](docs/configurar.md) |
+
+Los DMs usan [Zernio](https://zernio.com), un servicio externo con plan gratuito. Es opcional: sin él, pegas el enlace.
 
 ## Contribuir
 

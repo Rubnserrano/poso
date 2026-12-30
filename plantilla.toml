@@ -3,20 +3,20 @@ idioma = "español"
 
 [cajas]
 Ideas = "la idea de producto o negocio, para quién es y cómo se podría probar"
-Conocimiento = "lo que enseña, explicado para poder aplicarlo"
-Lifestyle = "el hábito o plan, y cómo empezar"
-Recetas = "ingredientes con cantidades, pasos en orden y tiempos"
+"Código" = "la técnica, librería o herramienta: qué resuelve, cómo se usa y sus nombres exactos"
+"Diseño" = "qué hace que funcione: composición, tipografía, color o movimiento, con valores concretos"
+Contenido = "el gancho, cómo está contado y por qué funciona"
 
 # Los botones de cada caja. «Tarea» sale siempre. Una caja que no esté aquí los enseña todos.
 [botones]
 Ideas = ["Cómo probarla"]
-Conocimiento = ["Pasos", "Guion", "Pregúntame"]
-Lifestyle = ["Pasos"]
-Recetas = ["Lista de la compra"]
+"Código" = ["Llevarlo a mi proyecto", "Pregúntame"]
+"Diseño" = ["Llevarlo a mi proyecto", "Pasos"]
+Contenido = ["Guion"]
 
 # Lo que se le pide a la IA con cada botón. {reel} se cambia por lo que dice el vídeo.
 [acciones]
-"Lista de la compra" = "Haz la lista de la compra de esta receta: una casilla por ingrediente, con su cantidad, agrupados por secciones del súper. Si una cantidad no se dice, calcúlala y pon «aprox.». Di arriba para cuántas personas es.\n\n{reel}"
+"Llevarlo a mi proyecto" = "Escribe el encargo para que mi asistente de programación (Claude Code, Codex, Cursor…) aplique esto en el proyecto que tenga abierto. Se lo voy a pegar tal cual, así que háblale a él. Tres apartados: «Encargo», una frase con lo que hay que conseguir; «Qué tiene que pasar», de 3 a 6 casillas que se puedan comprobar, con los nombres y valores exactos del reel; y «Antes de tocar nada», qué debe mirar en el proyecto y qué no debe añadir. No supongas qué tecnología usa: que lo mire.\n\n{reel}"
 "Pasos" = "Conviértelo en pasos para hacerlo hoy: de 3 a 7 casillas en orden, cada una con una sola acción concreta. El primero se tiene que poder acabar en cinco minutos.\n\n{reel}"
 "Guion" = "Escribe el guion de un vídeo mío de 30 segundos que use el mismo gancho y la misma estructura, sin copiar frases ni imágenes. Un apartado por tramo de segundos, y en cada uno: qué se ve, qué se dice y qué texto sale en pantalla. Si no sé de qué va mi vídeo, propón un tema cercano al del reel.\n\n{reel}"
 "Cómo probarla" = "Dime cómo saber esta semana si esta idea merece la pena, sin construir nada. Tres apartados cortos: para quién es, la prueba más barata (de 3 a 5 casillas) y qué resultado me diría que la deje.\n\n{reel}"

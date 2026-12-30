@@ -38,7 +38,7 @@ def main(args: list[str]) -> int:
         try:
             if falta := motores.problema():
                 raise ia.Espera(falta)
-            ia.ficha(None, "Truco de cocina: deja reposar el arroz diez minutos tapado.", "", [])
+            ia.ficha(None, "Truco de programación: si un dato se puede calcular a partir de otro, no lo guardes aparte.", "", [])
         except (ia.Espera, ia.Rechazo) as e:
             print(f"La IA no contesta bien: {e}\nPara cambiarla: {config.COMO} ia")
             return 1
