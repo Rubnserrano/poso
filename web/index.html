@@ -42,7 +42,7 @@ button{font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;bac
 .carta.lleva{transition:none;cursor:grabbing;z-index:3;box-shadow:0 26px 50px #000}
 .carta.tras{transform:translateY(12px) scale(.94);opacity:.45;pointer-events:none}
 .carta svg{flex:1;min-height:0;width:100%;pointer-events:none}
-.carta div{padding:16px 20px 20px}.carta h2{font-size:27px;margin-bottom:8px}
+.carta div{padding:15px 18px 17px}.carta h2{font-size:23px;margin-bottom:8px}.idn{color:var(--ink);line-height:1.4;margin-bottom:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}@media(max-height:700px){.idn{-webkit-line-clamp:3}}
 .carta q{display:block;margin-top:6px;quotes:"«" "»"}
 .cajas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .cajas button{background:var(--pan);border:1.5px solid var(--lin);border-radius:22px;padding:18px 4px;transition:.18s}
@@ -80,16 +80,23 @@ mark{background:linear-gradient(100deg,transparent 1%,var(--ac) 3% 97%,transpare
 dialog .port :is(video,img){display:block;width:100%;max-height:52dvh;border-radius:22px;background:#000;object-fit:contain}
 .barra{height:4px;border-radius:4px;background:var(--lin);margin:6px 0 14px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ac)}
 #aviso{position:fixed;inset:12px 14px auto;z-index:20;margin:auto;max-width:440px;background:var(--ink);color:#171200;border-radius:18px;padding:13px 18px;font-weight:600}
+/* lo que prepara Poso */
+.res h3{font-size:20px;margin:20px 0 4px}.res p{color:var(--ink);margin:8px 0}.res .tarea{padding:9px 0;line-height:1.4}
+.preg2{border:1px solid var(--lin);border-radius:18px;margin:8px 0;padding:0 16px}.preg2 summary{cursor:pointer;padding:14px 0;font-weight:600}.preg2 p{padding-bottom:14px;margin:0}
+.prep{padding:34px 0;text-align:center}.prep i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--lin);border-top-color:var(--ac);animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+.rehaz{display:flex;gap:8px}.rehaz button{flex:none}
+.cta.va{background:var(--pan2);color:var(--dim)}.sec.ya{border-color:var(--ac)}
+.tit{display:block;margin-top:18px}.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;margin-top:8px}.links a{display:grid;place-items:center;min-height:44px;font-weight:600}
+.enc .abre{grid-column:1/-1;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-align:left;padding:0;font-weight:400}.enc .acc>*{flex:1 1 0}
 /* en ordenador, las tres pantallas a la vez */
 @media(min-width:1000px){.app{grid-template:minmax(0,1fr)/repeat(3,minmax(0,410px));justify-content:center;align-content:center;gap:22px;padding:28px}.pant{display:flex!important;flex-direction:column;max-height:860px;background:#0e0b0a;border:1px solid var(--lin);border-radius:40px;padding:28px 22px}.tabs{display:none}}
 
 /* más botones, cajas y hojas */
 .sec{border:1px solid var(--lin);border-radius:99px;padding:0 18px;background:var(--pan)}.sec:hover{border-color:var(--dim)}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.acc .cta,.acc .sec{flex:1 1 auto}
-.tabs{grid-template-columns:repeat(4,auto)}.tabs button{padding:0 4px;font-size:15px}
+.tabs button{padding:0 4px}
 .preg{display:flex;justify-content:space-between;align-items:center;font-weight:600}
 .cajas.sub{grid-template-columns:repeat(2,1fr)}.cajas.sub button{padding:13px 4px;animation:abre .32s both cubic-bezier(.2,.9,.3,1.15)}
-.cajas.sub.tres{grid-template-columns:repeat(3,1fr)}
 @keyframes abre{from{opacity:0;transform:translateY(-14px) scale(.8)}}
 .cajas .sug{border-color:var(--ac)}
 .carta{touch-action:none}.carta .mas{position:absolute;top:12px;right:12px;padding:0 16px;background:#090706cc;border-radius:99px}
@@ -99,7 +106,7 @@ input[type=text],input[type=search],input[type=url],textarea,select{width:100%;f
 .est button{text-align:left;background:var(--pan);border:1.5px solid var(--lin);border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .est b{font:700 24px "Rethink Sans",sans-serif}.est [aria-pressed=true]{border-color:var(--ac)}
 .fuentes button{flex:0 0 112px;text-align:left;font-weight:400;font-size:14px;line-height:1.3;padding:0;display:block}
-#hacer h1{font-size:34px}#hacer h1+p{margin:8px 0 14px}
+#hacer h1{font-size:34px;margin-bottom:16px}
 .enc{display:grid;grid-template-columns:62px 1fr;gap:14px;background:var(--pan);border:1px solid var(--lin);border-radius:24px;padding:14px;margin-bottom:10px}
 .enc svg{width:62px;height:78px;border-radius:14px}.enc b{display:block;line-height:1.3}.enc .acc{grid-column:1/-1;margin:0}
 .enc.ok b{text-decoration:line-through;color:var(--dim)}
@@ -116,11 +123,11 @@ dialog ul{padding-left:20px;margin:12px 0}dialog li{margin:6px 0}
 .gran+.acc{margin-top:0}
 @media(max-height:700px){.pila{min-height:210px}}
 @media(min-width:1000px){.app{grid-template-rows:minmax(0,1fr) auto}.app #saber,.app #hacer{display:none!important}.app[data-d=saber] #saber,.app[data-d=hacer] #hacer{display:flex!important}
-.tabs{display:grid;grid-column:3;grid-template-columns:1fr 1fr;margin:0}.tabs [data-ir=buzon],.tabs [data-ir=triar]{display:none}}
+.tabs{display:grid;grid-column:3;grid-template-columns:1fr 1fr;margin:0}.tabs [data-ir=buzon]{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="app" data-p="buzon" data-d="saber"><main style="display:contents"><section class="pant" id="buzon" aria-label="Buzón"></section><section class="pant" id="triar" aria-label="Triar"></section><section class="pant" id="saber" aria-label="Lo que sé"></section><section class="pant" id="hacer" aria-label="Hacer"></section></main>
-<nav class="tabs" aria-label="Pantallas"><button data-ir="buzon">Buzón</button><button data-ir="triar">Triar</button><button data-ir="saber">Lo que sé</button><button data-ir="hacer">Hacer</button></nav></div>
+<nav class="tabs" aria-label="Pantallas"><button data-ir="buzon">Buzón</button><button data-ir="saber">Lo que sé</button><button data-ir="hacer">Hacer</button></nav></div>
 <div id="aviso" role="status" hidden></div><dialog id="hoja" aria-labelledby="ht"></dialog>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -141,27 +148,30 @@ const D={
 const REAL=!!window.POSO;   // con servidor trae tus reels; sin él, los de ejemplo
 // Reels de ejemplo. `puntos` es lo que en la app de verdad saldrá de la ficha de cada reel.
 const EJ=REAL?POSO.reels:[
- {t:'El error de los 3 primeros segundos',tema:'Vídeo',dur:'0:21',d:'claqueta',k:'res',amb:'Conocimiento',dm:'para el próximo',hace:'2 min',h:'Regrabar un inicio enseñando ya el resultado',puntos:['Abre con el resultado final en pantalla, sin saludo','Un solo texto grande de menos de seis palabras','Corta cada dos segundos hasta el segundo 6']},
- {t:'Arroz que no se pasa nunca',tema:'Cocina',dur:'0:34',d:'olla',k:'arroz',amb:'Recetas',dm:'para el domingo',hace:'1 h',h:'Hacer arroz el domingo y dejarlo reposar',puntos:['Una parte de arroz y dos de agua','Quince minutos a fuego bajo y tapado','Diez minutos de reposo con el fuego apagado']},
- {t:'Una app que solo hace una cosa',tema:'Negocio',dur:'0:38',d:'foco',k:'una',amb:'Ideas',dm:'esto para nosotros',hace:'2 h',h:'Quitar una pantalla que nadie usa',puntos:['Escribe el problema en una frase','Deja solo el gesto que lo resuelve','Enséñalo a cinco personas antes de añadir nada']},
+ {t:'El error de los 3 primeros segundos',tema:'Vídeo',dur:'0:21',d:'claqueta',k:'res',amb:'Conocimiento',dm:'para el próximo',hace:'2 min',h:'Regrabar un inicio enseñando ya el resultado',ej:{"Guion": "## 0 a 3 s\n- Se ve: el resultado final, a pantalla completa\n- Se dice: nada todavía\n- Texto: «Esto salió en una tarde»\n## 3 a 20 s\n- Se ve: tres cortes rápidos de cómo lo hiciste\n- Se dice: un paso por corte\n## 20 a 30 s\n- Se ve: otra vez el resultado\n- Se dice: «Guárdalo para cuando te toque»"},puntos:['Abre con el resultado final en pantalla, sin saludo','Un solo texto grande de menos de seis palabras','Corta cada dos segundos hasta el segundo 6']},
+ {t:'Arroz que no se pasa nunca',tema:'Cocina',dur:'0:34',d:'olla',k:'arroz',amb:'Recetas',dm:'para el domingo',hace:'1 h',h:'Hacer arroz el domingo y dejarlo reposar',ej:{"Lista de la compra": "Para 4 personas\n## Despensa\n- [ ] Arroz: 300 g (aprox.)\n- [ ] Sal\n- [ ] Aceite de oliva\n## En casa\n- [ ] Una olla con tapa"},puntos:['Una parte de arroz y dos de agua','Quince minutos a fuego bajo y tapado','Diez minutos de reposo con el fuego apagado']},
+ {t:'Una app que solo hace una cosa',tema:'Negocio',dur:'0:38',d:'foco',k:'una',amb:'Ideas',dm:'esto para nosotros',hace:'2 h',h:'Quitar una pantalla que nadie usa',ej:{"Cómo probarla": "## Para quién es\nAlguien que hace lo mismo cada día y hoy usa una app llena de menús.\n## La prueba más barata\n- [ ] Escribe el problema en una frase\n- [ ] Dibuja la única pantalla en papel\n- [ ] Enséñasela a cinco personas sin explicarla\n## Cuándo dejarlo\nSi tres de las cinco no saben qué hacer al verla."},puntos:['Escribe el problema en una frase','Deja solo el gesto que lo resuelve','Enséñalo a cinco personas antes de añadir nada']},
  {t:'Por qué nadie acaba tus vídeos',tema:'Vídeo',dur:'0:47',d:'ojo',k:'res',amb:'Conocimiento',dm:'',hace:'3 h',h:'Mirar en qué segundo se va la gente',puntos:['La gente se va cuando la promesa tarda en verse','Enseña el final y vuelve atrás para explicarlo','Quita la presentación']},
- {t:'Releer no es estudiar',tema:'Estudio',dur:'0:29',d:'libro',k:'rec',amb:'Conocimiento',dm:'esto me pasa',hace:'5 h',h:'Hacer un repaso con los apuntes cerrados',puntos:['Releer da sensación de saber','Cierra los apuntes y escribe lo que recuerdes','Mira después qué te faltaba']},
- {t:'Mi rutina de las 4:30',tema:'Hábitos',dur:'1:12',d:'reloj',k:'noche',amb:'Lifestyle',dm:'',hace:'ayer',h:'Dejar la mochila lista esta noche',puntos:['La hora da igual: importa lo que ya está decidido','Ropa, mochila y primera tarea listas por la noche']},
+ {t:'Releer no es estudiar',tema:'Estudio',dur:'0:29',d:'libro',k:'rec',amb:'Conocimiento',dm:'esto me pasa',hace:'5 h',h:'Hacer un repaso con los apuntes cerrados',ej:{"Pregúntame": "P: ¿Por qué releer engaña?\nR: Porque da sensación de saber sin comprobarlo.\nP: ¿Qué haces en vez de releer?\nR: Cerrar los apuntes y escribir lo que recuerdes.\nP: ¿Y después?\nR: Mirar qué te faltaba."},puntos:['Releer da sensación de saber','Cierra los apuntes y escribe lo que recuerdes','Mira después qué te faltaba']},
+ {t:'Mi rutina de las 4:30',tema:'Hábitos',dur:'1:12',d:'reloj',k:'noche',amb:'Lifestyle',dm:'',hace:'ayer',h:'Dejar la mochila lista esta noche',ej:{"Pasos": "- [ ] Deja la mochila junto a la puerta\n- [ ] Saca la ropa de mañana\n- [ ] Escribe la primera tarea en un papel"},puntos:['La hora da igual: importa lo que ya está decidido','Ropa, mochila y primera tarea listas por la noche']},
  {t:'Primero el después, luego el antes',tema:'Vídeo',dur:'0:18',d:'giro',k:'res',amb:'Conocimiento',dm:'qué buen inicio',hace:'ayer',h:'Montar un vídeo empezando por el final',puntos:['Empieza por el después a pantalla completa','Transición rápida al antes en el segundo 2','Cierra repitiendo el primer plano para que haga bucle']},
  {t:'Tarjetas para vagos',tema:'Estudio',dur:'0:40',d:'fichas',k:'rec',amb:'Conocimiento',dm:'',hace:'ayer',h:'Crear diez tarjetas del tema de hoy',puntos:['Una pregunta por tarjeta','Responde en voz alta antes de girarla','Las falladas, otra vez mañana']},
  {t:'Solo cinco minutos',tema:'Deporte',dur:'0:25',d:'crono',k:'cinco',amb:'Lifestyle',dm:'a ver si así',hace:'lun',h:'Salir a andar cinco minutos',puntos:['Comprométete solo a cinco minutos','Si al acabar quieres parar, para']}
 ].map((r,i)=>({...r,id:'e'+i}));
 const I={res:'Enseña el resultado antes de explicar cómo se hace.',arroz:'Reposa el arroz tapado diez minutos, con el fuego apagado.',una:'Elige el único gesto que resuelve el problema y quita lo demás.',rec:'Cierra los apuntes e intenta recordarlo: se queda más que releyendo.',noche:'Deja preparado por la noche lo primero que harás por la mañana.',cinco:'Empieza con una versión de cinco minutos: lo difícil es arrancar.'};
-const TIPOS=[['video','Vídeo','Para tu producto'],['skill','Skill','Con varios reels'],['tarea','Tarea','Para hacerla tú'],...Object.keys(REAL?POSO.acciones:{}).map(a=>['x:'+a,a,'De tu plantilla'])];
+const ACC=(window.POSO||window.PLANTILLA||{}).acciones||{},BOT=(window.POSO||window.PLANTILLA||{}).botones||{};
+const acciones=r=>BOT[E.dec[r.id]?.amb||r.amb]||Object.keys(ACC);   // los botones de su caja
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,LL='poso-v1';
 const n=(x,u,m)=>x+' '+(x===1?u:m);
 
 // Estado: se guarda en este navegador
-const nuevo=()=>({propios:[],cola:EJ.map(r=>r.id),dec:{},hist:[],ambs:REAL?[...POSO.cajas]:['Ideas','Conocimiento','Lifestyle','Recetas'],producto:''});
+const nuevo=()=>({propios:[],cola:EJ.map(r=>r.id),dec:{},hist:[],marcas:{},ambs:REAL?[...POSO.cajas]:['Ideas','Conocimiento','Lifestyle','Recetas'],producto:''});
 let E=nuevo(),modo='',caja='',busca='',ocupado=false,vistos=40;
 // Lo nuevo entra delante en la cola y lo que ya no existe se quita
 function pone(g){
   if(g?.cola&&g.dec&&g.ambs)E={...nuevo(),...g};
+  // Antes había otros tipos de encargo
+  Object.entries(E.dec).forEach(([i,d])=>{if(d.tipo==='video')d.tipo='x:Guion';else if(d.tipo==='skill')E.dec[i]={c:'aprender',amb:reel(i)?.amb||E.ambs[0]}});
   const hay=new Set([...EJ,...E.propios].map(r=>r.id));
   E.hist=E.hist.filter(i=>hay.has(i)&&E.dec[i]);const dec=new Set(E.hist);
   Object.keys(E.dec).forEach(i=>dec.has(i)||delete E.dec[i]);
@@ -195,7 +205,7 @@ async function trae(){
     if(enviando||ocupado||modo||$('#hoja').open||JSON.stringify(E)!==guardado||$('.lleva')||document.activeElement?.id==='busca')return;
     POSO.usados=d.usados;
     if(d.rev===rev&&JSON.stringify(d.reels)===JSON.stringify(EJ))return;
-    EJ.splice(0,EJ.length,...d.reels);rev=d.rev;pone(d.estado||E);guardado=JSON.stringify(E);todo()}catch{}
+    EJ.splice(0,EJ.length,...d.reels);rev=d.rev;pone(d.estado||E);guardado=JSON.stringify(E);todo();vigila()}catch{}
 }
 if(REAL){document.addEventListener('visibilitychange',trae);setInterval(trae,15000)}
 const pic=r=>r.img?`<img src="${e(r.img)}" alt="" loading="lazy" draggable="false">`:D[r.d]||D.enlace;
@@ -203,14 +213,14 @@ const hace=r=>{if(!r.fecha)return r.hace||'';const m=(Date.now()-new Date(r.fech
 const reel=id=>EJ.find(r=>r.id===id)||E.propios.find(r=>r.id===id);
 const idea=r=>I[r.k]||r.idea;
 const de=c=>E.hist.filter(id=>E.dec[id]?.c===c).map(reel);
-const ir=p=>{const a=$('.app');a.dataset.p=p;if(p==='saber'||p==='hacer')a.dataset.d=p;$$('.tabs button').forEach(b=>b.dataset.ir===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));suena()};
+const ir=p=>{const a=$('.app');a.dataset.p=p;if(p==='saber'||p==='hacer')a.dataset.d=p;$$('.tabs button').forEach(b=>b.dataset.ir===(p==='triar'?'buzon':p)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));suena()};
 // El vídeo solo corre cuando se ve
 const suena=()=>{const v=$('.viva video');if(!v)return;if(($('.app').dataset.p==='triar'||innerWidth>=1000)&&!$('#hoja').open)v.play().catch(()=>{});else v.pause()};
 
 // Hojas
 const H=$('#hoja');
-const abre=(t,html)=>{H.innerHTML=`<div class="top"><h2 id="ht">${e(t)}</h2><button class="sec" id="cierra">Cerrar</button></div>${html}`;$('#cierra').onclick=()=>H.close();if(!H.open)H.showModal();suena();H.scrollTop=0};
-H.onclose=()=>{H.querySelector('video')?.pause();suena()};
+const abre=(t,html)=>{H.dataset.res='';H.innerHTML=`<div class="top"><h2 id="ht">${e(t)}</h2><button class="sec" id="cierra">Cerrar</button></div>${html}`;$('#cierra').onclick=()=>H.close();if(!H.open)H.showModal();suena();H.scrollTop=0};
+H.onclose=()=>{H.dataset.res='';H.querySelector('video')?.pause();suena()};
 H.onclick=ev=>{if(ev.target===H)H.close()};
 async function copia(){
   const t=$('#prompt');t.focus();t.select();let ok=false;
@@ -238,22 +248,56 @@ function skill(marcados){
   encargo('Crear una skill',`<label class="c">Para qué sirve<input type="text" id="para" data-campo value="Escribir guiones de vídeos cortos"></label><b>Reels de los que aprende</b><div class="elige">${todos.map(r=>`<label class="tarea"><input type="checkbox" data-campo value="${r.id}" ${on.has(r.id)?'checked':''}><span>${e(r.t)}</span></label>`).join('')}</div>`,
   ()=>{const l=[...H.querySelectorAll('.elige input:checked')].map(c=>reel(c.value));return `Crea una skill para Claude, en un archivo SKILL.md con su cabecera (name y description).\n\nPara qué sirve: ${val('para')||'(dímelo tú)'}\n\nSácala de estos ${l.length} reels:\n- Junta lo que se repite en una sola regla e indica cuántos reels la apoyan.\n- Si dos se contradicen, dímelo y no elijas por mí.\n- Escribe reglas que se puedan comprobar y un ejemplo bueno y otro malo de cada una.\n- No añadas consejos que no salgan de aquí.\n\n${l.map(r=>ficha(r,true)).join('\n\n')}`});
 }
-function video(r){
-  encargo('Vídeo para tu producto',`<p>Con lo que funciona en «${e(r.t)}»</p><label class="c">Tu producto<input type="text" id="producto" data-campo value="${e(E.producto)}" placeholder="Qué es y para quién"></label><label class="c">Duración<select id="dura" data-campo><option>15 segundos</option><option selected>30 segundos</option><option>45 segundos</option></select></label><label class="c">Cómo lo quieres<select id="tipo" data-campo><option>Animación con texto en pantalla</option><option>Grabado con el móvil</option><option>Demostración del producto en pantalla</option></select></label>`,
-  ()=>`Genera un vídeo para mi producto con estas especificaciones.\n\nProducto: ${val('producto')||'(pregúntamelo antes de empezar)'}\nDuración: ${val('dura')}\nFormato: vertical, 1080x1920\nEstilo: ${val('tipo')}\n\nAplica lo que funciona en este reel, sin copiar sus frases ni sus imágenes:\n\n${ficha(r,true)}\n\nPrimero enséñame el guion por segundos, con lo que se ve, lo que se oye y el texto en pantalla. Cuando te dé el visto bueno, haz el vídeo. Si aquí no puedes generar vídeo, dame el código en Remotion. No inventes datos ni opiniones de clientes.`);
+// Lo que hace la IA con un botón. En la demo no hay IA: sale el ejemplo o el texto para llevarlo a la tuya
+const res=(r,a)=>REAL?r.hecho?.[a]:r.ej?.[a]&&{estado:'lista',texto:r.ej[a],extra:''};
+const llevar=(a,r)=>encargo(a,`<p>De «${e(r.t)}»</p>`,()=>(ACC[a]||a+':\n\n{reel}').split('{reel}').join(ficha(r)));
+async function pide(id,a,extra=''){
+  const r=reel(id),antes=r.hecho?.[a];if(!REAL||!POSO.ia)return;
+  r.hecho={...r.hecho,[a]:{texto:'',...antes,estado:'cola',extra}};
+  try{const x=await manda('/api/hacer',{id,accion:a,extra});if(!x.ok)throw (await x.json()).detail;if(E.marcas[id+a]){delete E.marcas[id+a];guarda()}vigila()}
+  catch(m){const q=reel(id);if(antes)q.hecho[a]=antes;else delete q.hecho[a];avisa(typeof m==='string'?m:'No hay conexión. Prueba otra vez.',5000);if(H.open&&H.dataset.res===id+a)H.close()}
+  hacer();
 }
-function tarea(r){
-  encargo('Hacerlo con ayuda',`<label class="c">La tarea<input type="text" id="tar" data-campo value="${e(r.h)}"></label>`,
-  ()=>`Ayúdame a hacer esto hoy: ${val('tar')}\n\nSale de este reel que guardé:\n\n${ficha(r)}\n\nDame los pasos en orden, empezando por uno que pueda acabar en cinco minutos. Si te falta algún dato, pregúntamelo primero.`);
+let vt;
+function vigila(){
+  clearTimeout(vt);if(!REAL||!EJ.some(r=>Object.values(r.hecho||{}).some(h=>h.estado==='cola')))return;
+  vt=setTimeout(async()=>{
+    if(!document.hidden)try{const d=await(await fetch('/api/datos')).json();let c=false;
+      d.reels.forEach(n=>{const r=reel(n.id);if(r&&JSON.stringify(r.hecho)!==JSON.stringify(n.hecho)){r.hecho=n.hecho;c=true}});
+      if(c){hacer();const [id,a]=H.ver||[];if(H.open&&id&&H.dataset.res===id+a&&document.activeElement?.id!=='ex2')resultado(id,a)}}catch{}
+    vigila()},2500);
 }
-function propia(a,r){encargo(a,`<p>Con «${e(r.t)}»</p>`,()=>(POSO.acciones[a]||a+':\n\n{reel}').split('{reel}').join(ficha(r)))}
-const hazlo=id=>{const r=reel(id),t=E.dec[id].tipo;t==='video'?video(r):t==='skill'?skill(E.hist.filter(i=>E.dec[i]?.tipo==='skill')):t.startsWith('x:')?propia(t.slice(2),r):tarea(r)};
+const abreRes=(id,a)=>{const h=res(reel(id),a);if(!h){if(!REAL||!POSO.ia)return llevar(a,reel(id));pide(id,a)}resultado(id,a)};
+const neg=t=>e(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// «## » apartado, «- [ ] » casilla, «- » lista, «P: » y «R: » pregunta con la respuesta tapada
+function pinta(t,k){
+  let n=0,html='',li=false;const m=E.marcas[k]||[],l=t.split('\n').map(x=>x.trim()).filter(Boolean);
+  l.forEach((x,i)=>{let y;const lista=/^[-*•] (?!\[)/.test(x);if(li&&!lista){html+='</ul>';li=false}
+    if(y=x.match(/^#+ (.+)/))html+=`<h3>${neg(y[1])}</h3>`;
+    else if(y=x.match(/^[-*•] \[[ xX]?\] ?(.+)/)){html+=`<label class="tarea"><input type="checkbox" data-m="${n}" ${m.includes(n)?'checked':''}><span>${neg(y[1])}</span></label>`;n++}
+    else if(lista){if(!li){html+='<ul>';li=true}html+=`<li>${neg(x.slice(2))}</li>`}
+    else if((y=x.match(/^P: ?(.+)/))&&/^R:/.test(l[i+1]||''))html+=`<details class="preg2"><summary>${neg(y[1])}</summary><p>${neg(l[i+1].replace(/^R: ?/,''))}</p></details>`;
+    else if(!(/^R:/.test(x)&&/^P:/.test(l[i-1]||'')))html+=`<p>${neg(x)}</p>`});
+  return html+(li?'</ul>':'');
+}
+const PREP='<div class="prep" role="status"><i></i>Preparándolo. Puedes cerrar: se queda en el reel.</div>';
+function resultado(id,a){
+  const r=reel(id),h=res(r,a),k=id+a,va=h.estado==='cola';
+  abre(a,`<p>De «${e(r.t)}»</p>${va?(r.pend?'<p class="prep">Empezará cuando acabe de analizar el reel.</p>':PREP):h.estado==='fallo'?'<p class="prep">No ha salido. Prueba otra vez.</p>':`<div class="res">${pinta(h.texto,k)}</div>`}${va?'':`<div class="acc">${h.estado==='lista'?`<button class="cta" id="com">${navigator.share?'Compartir':'Copiar'}</button>`:''}<button class="sec" id="lle">Llevar a otra IA</button></div>${REAL?`<form id="fr" class="rehaz"><input type="text" id="ex2" maxlength="300" aria-label="Qué cambiar" placeholder="Cambiar algo: para 2 personas" value="${e(h.extra)}"><button class="sec">Rehacer</button></form>`:''}`}`);
+  H.dataset.res=k;H.ver=[id,a];if(va)return;
+  H.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{const n=+c.dataset.m,m=(E.marcas[k]||[]).filter(x=>x!==n);E.marcas[k]=c.checked?[...m,n]:m;guarda()});
+  $('#lle').onclick=()=>llevar(a,r);
+  if($('#com'))$('#com').onclick=async()=>{const t=h.texto.replace(/^([-*•]) \[[ xX]?\] ?/gm,'- ').replace(/^#+ /gm,'').replace(/\*\*/g,'');
+    try{if(navigator.share)await navigator.share({title:a,text:t});else{await navigator.clipboard.writeText(t);$('#com').textContent='Copiado'}}catch(x){if(x.name!=='AbortError')avisa('No se ha podido copiar.',4000)}};
+  if(REAL)$('#fr').onsubmit=ev=>{ev.preventDefault();pide(id,a,val('ex2'));resultado(id,a)};
+}
 
 const nota=r=>r.pend?'Aún se está analizando. La idea se cambiará sola cuando termine.':r.fallo?'No se ha podido analizar. Puede que sea de una cuenta privada o que lo hayan borrado.':r.sinvideo?'No se ha podido ver el vídeo: esto sale solo de su descripción.':'';
 // Ficha de un reel
 function detalle(id){
-  const r=reel(id),d=E.dec[id],donde=!d?'En el buzón':d.c==='fuera'?'Descartado':d.c==='aprender'?'En '+d.amb:'En Hacer';
-  abre(r.t,`<div class="port">${r.vid?`<video src="${e(r.vid)}" poster="${e(r.img)}" controls playsinline preload="none"></video>`:pic(r)}</div><p style="margin-top:12px">${e([r.tema,r.dur,donde].filter(Boolean).join(', '))}</p><p style="font-size:18px;line-height:1.6;margin-top:14px"><mark>${e(idea(r))}</mark></p>${nota(r)?`<p>${nota(r)}</p>`:''}<ul>${r.puntos.map(p=>`<li>${e(p)}</li>`).join('')}</ul><form id="fn"><label class="c">Tu nota<input type="text" id="an" maxlength="300" value="${e(r.dm)}" placeholder="Por qué lo guardaste"></label><button class="sec" id="gn" hidden>Guardar nota</button> <small id="fe" role="status"></small></form><div class="acc">${r.url?`<a class="sec" href="${e(r.url)}" target="_blank" rel="noopener">Ver el vídeo</a>`:''}<button class="sec" id="dx">Llevar a otra IA</button>${d?'<button class="sec" id="dv">Devolver al buzón</button>':''}</div>`);
+  const r=reel(id),d=E.dec[id],acs=d&&d.c!=='fuera'&&!r.pend&&!r.fallo?acciones(r):[],donde=!d?'En el buzón':d.c==='fuera'?'Descartado':d.c==='aprender'?'En '+d.amb:'En Hacer';
+  abre(r.t,`<div class="port">${r.vid?`<video src="${e(r.vid)}" poster="${e(r.img)}" controls playsinline preload="none"></video>`:pic(r)}</div><p style="margin-top:12px">${e([r.tema,r.dur,donde].filter(Boolean).join(', '))}</p><p style="font-size:18px;line-height:1.6;margin-top:14px"><mark>${e(idea(r))}</mark></p>${nota(r)?`<p>${nota(r)}</p>`:''}<ul>${r.puntos.map(p=>`<li>${e(p)}</li>`).join('')}</ul><form id="fn"><label class="c">Tu nota<input type="text" id="an" maxlength="300" value="${e(r.dm)}" placeholder="Por qué lo guardaste"></label><button class="sec" id="gn" hidden>Guardar nota</button> <small id="fe" role="status"></small></form>${acs.length?`<b class="tit">Que lo prepare Poso</b><div class="acc">${acs.map((a,i)=>`<button class="sec${res(r,a)?.estado==='lista'?' ya':''}" data-x="${i}">${e(a)}</button>`).join('')}</div>`:''}<div class="links">${r.url?`<a class="enlace" href="${e(r.url)}" target="_blank" rel="noopener">Ver el vídeo</a>`:''}<button class="enlace" id="dx">Llevar a otra IA</button>${d?'<button class="enlace" id="dv">Devolver al buzón</button>':''}</div>`);
+  H.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>abreRes(id,acs[+b.dataset.x]));
   $('#an').oninput=()=>{$('#gn').hidden=val('an')===r.dm;$('#fe').textContent=''};
   $('#fn').onsubmit=async ev=>{ev.preventDefault();const dm=val('an');if(dm===r.dm)return;
     if(REAL)try{const x=await manda('/api/nota',{id,dm});if(!x.ok)throw 0;r.dm=(await x.json()).dm}catch{$('#fe').textContent='No se ha podido guardar. Prueba otra vez.';return}else r.dm=dm;
@@ -289,7 +333,7 @@ function anade(){
 const fila=r=>`<button class="fila" data-r="${r.id}">${pic(r)}<span><b>${e(r.t)}</b>${r.dm?`<q>${e(r.dm)}</q>`:''}</span><small>${e(hace(r))}</small></button>`;
 function buzon(){
   const q=E.cola.length,f=de('fuera').length;
-  $('#buzon').innerHTML=(q?`<div class="gran"><span class="num${q>99?' l':''}">${q}</span><h1>${q===1?'reel espera':'reels esperan'} que decidas</h1></div><button class="cta" id="empezar">Vaciar el buzón</button>`:`<div class="fin"><h1>Nada pendiente</h1><p>${REAL?'Manda un reel por DM y aparecerá aquí.':'Añade otro reel o consulta lo que ya sabes.'}</p></div>`)
+  $('#buzon').innerHTML=(q?`<div class="gran"><span class="num${q>99?' l':''}">${q}</span><h1>${q===1?'reel espera':'reels esperan'} que decidas</h1></div><button class="cta" id="empezar">Empezar a decidir</button>`:`<div class="fin"><h1>Nada pendiente</h1><p>${REAL?'Manda un reel por DM y aparecerá aquí.':'Añade otro reel o consulta lo que ya sabes.'}</p></div>`)
   +`<div class="acc"><button class="sec" id="mas">Añadir reel</button><button class="sec" id="desc">Descartados${f?' '+f:''}</button></div>${q?`<div class="lista">${E.cola.slice(0,vistos).map(i=>fila(reel(i))).join('')}</div>${q>vistos?'<button class="sec" id="vermas">Ver más</button>':''}`:''}<p class="pie">${REAL?`<small>${POSO.usados} de ${POSO.limite} reels este mes.</small> <button class="enlace" id="borra">Borrar todo</button>`:'<small>Los reels de partida son ejemplos.</small> <button class="enlace" id="reset">Empezar de cero</button>'}</p>`;
   if($('#vermas'))$('#vermas').onclick=()=>{vistos+=40;buzon()};
   if(q)$('#empezar').onclick=()=>ir('triar');
@@ -297,7 +341,7 @@ function buzon(){
   if(REAL)$('#borra').onclick=borra;else $('#reset').onclick=()=>{abre('¿Empezar de cero?','<p>Se borra lo que has colocado y añadido, y vuelven los ejemplos.</p><div class="acc"><button class="cta" id="si">Borrar y empezar</button></div>');$('#si').onclick=()=>{E={...nuevo(),producto:E.producto};caja=busca=modo='';H.close();todo()}};
   $$('#buzon .fila').forEach(b=>b.onclick=()=>{if(ocupado)return;const i=b.dataset.r;E.cola=[i,...E.cola.filter(x=>x!==i)];modo='';todo();ir('triar')});
 }
-const carta=(r,c)=>`<article class="carta ${c}" data-id="${e(r.id)}">${r.vid&&c==='viva'?`<video src="${e(r.vid)}" poster="${e(r.img)}" muted loop playsinline preload="auto"></video><button class="son">Sonido</button>`:pic(r)}<div><h2>${e(r.t)}</h2><small>${e([r.tema,r.dur].filter(Boolean).join(', '))}</small>${r.dm?`<q>${e(r.dm)}</q>`:''}</div>${c==='viva'?(r.url&&!r.vid?`<a class="son" href="${e(r.url)}" target="_blank" rel="noopener">Ver</a>`:'')+'<button class="mas">Qué dice</button>':''}</article>`;
+const carta=(r,c)=>`<article class="carta ${c}" data-id="${e(r.id)}">${r.vid&&c==='viva'?`<video src="${e(r.vid)}" poster="${e(r.img)}" muted loop playsinline preload="auto"></video><button class="son">Sonido</button>`:pic(r)}<div><h2>${e(r.t)}</h2><p class="idn">${e(r.pend?'Aún se está analizando.':idea(r))}</p><small>${e([r.tema,r.dur].filter(Boolean).join(', '))}</small>${r.dm?`<q>${e(r.dm)}</q>`:''}</div>${c==='viva'?(r.url&&!r.vid?`<a class="son" href="${e(r.url)}" target="_blank" rel="noopener">Vídeo</a>`:'')+'<button class="mas">Más</button>':''}</article>`;
 function triar(){
   const q=E.cola.length,hay=E.hist.length,total=q+hay,des=`<button class="enlace" id="des" ${hay?'':'disabled'}>Deshacer</button>`;
   if(!q){const a=de('aprender').length,h=de('hacer').length;
@@ -305,8 +349,8 @@ function triar(){
     $('#ver').onclick=()=>ir('saber');$('#verh').onclick=()=>ir('hacer')}
   else{
     const r=reel(E.cola[0]),cajas=modo==='aprender'?`<div class="preg"><span>¿En qué caja?</span><button class="enlace" id="volver">Volver</button></div><div class="cajas sub">${E.ambs.map((a,i)=>`<button data-c="${i}" class="${a===r.amb?'sug':''}">${e(a)}${a===r.amb?'<small>Sugerida</small>':''}</button>`).join('')}${E.ambs.length<8?'<button id="otra">Otra caja</button>':''}</div>`
-    :modo==='hacer'?`<div class="preg"><span>¿Qué hacemos con él?</span><button class="enlace" id="volver">Volver</button></div><div class="cajas sub tres">${TIPOS.map(([c,t,s])=>`<button data-c="${e(c)}">${e(t)}<small>${s}</small></button>`).join('')}</div>`
-    :`<div class="cajas"><button data-c="fuera">Fuera<small>No vale</small></button><button data-c="aprender">Aprender<small>Elige caja</small></button><button data-c="hacer">Hacer<small>Con tu IA</small></button></div>`;
+    :modo==='hacer'?`<div class="preg"><span>¿Qué hacemos con él?</span><button class="enlace" id="volver">Volver</button></div><div class="cajas sub">${acciones(r).map(a=>`<button data-c="x:${e(a)}">${e(a)}<small>Lo prepara Poso</small></button>`).join('')}<button data-c="tarea">Tarea<small>La haces tú</small></button></div>`
+    :`<div class="cajas"><button data-c="fuera">Fuera<small>No vale</small></button><button data-c="aprender">Aprender<small>Elige caja</small></button><button data-c="hacer">Hacer<small>Te ayuda Poso</small></button></div>`;
     const antes=$('.viva'),va=antes?.dataset.id===r.id?antes.querySelector('video'):null;
     $('#triar').innerHTML=`<div class="top"><span class="num">${q===1?'Queda 1':'Quedan '+q}</span><span>${des}<button class="enlace" id="luego" ${q>1?'':'disabled'}>Luego</button></span></div>${total>20?`<div class="barra" aria-hidden="true"><i style="width:${hay/total*100}%"></i></div>`:`<div class="tira" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i${i<hay?' class="y"':''}></i>`).join('')}</div>`}<div class="pila">${q>1?carta(reel(E.cola[1]),'tras'):''}${carta(r,'viva')}</div>${cajas}`;
     if(va)$('.viva video').replaceWith(va);   // al desplegar cajas, el vídeo sigue por donde iba
@@ -336,13 +380,14 @@ function resultados(ult){
   $$('.fuentes button').forEach(x=>x.onclick=()=>detalle(x.dataset.r));
 }
 function hacer(ult){
-  const l=de('hacer').reverse().sort((a,b)=>!!E.dec[a.id].ok-!!E.dec[b.id].ok),sk=l.filter(r=>E.dec[r.id].tipo==='skill'),uno=l.filter(r=>E.dec[r.id].tipo!=='skill');
-  const bot={video:'Preparar el vídeo',tarea:'Pedir ayuda'},nom={video:r=>'Vídeo para tu producto',tarea:r=>r.h};
-  const pieza=(ids,d,t,sub,boton)=>`<article class="enc${ids.every(i=>E.dec[i].ok)?' ok':''}${ids.includes(ult)?' nueva':''}">${pic(d)}<div><b>${e(t)}</b><small>${e(sub)}</small></div><div class="acc"><button class="cta" data-h="${ids[0]}">${boton}</button><button class="sec" data-ok="${ids}">${ids.every(i=>E.dec[i].ok)?'Reabrir':'Hecho'}</button></div></article>`;
-  $('#hacer').innerHTML='<h1>Hacer</h1><p>Cada encargo prepara el texto para tu IA con lo que dice el reel.</p>'+(sk.length?pieza(sk.map(r=>r.id),sk[0],'Skill con '+n(sk.length,'reel','reels'),sk.map(r=>r.t).join(', '),'Preparar la skill'):'')+uno.map(r=>{const t=E.dec[r.id].tipo;return pieza([r.id],r,nom[t]?nom[t](r):t.slice(2),`De «${r.t}»`,bot[t]||'Preparar')}).join('')
-  +(l.length?'':'<p class="vacio">Manda un reel a Hacer y elige: un vídeo para tu producto, una skill o una tarea.</p>');
-  $$('[data-h]').forEach(b=>b.onclick=()=>hazlo(b.dataset.h));
-  $$('[data-ok]').forEach(b=>b.onclick=()=>{const ids=b.dataset.ok.split(','),v=!ids.every(i=>E.dec[i].ok);ids.forEach(i=>E.dec[i].ok=v);todo()});
+  const l=de('hacer').reverse().sort((a,b)=>!!E.dec[a.id].ok-!!E.dec[b.id].ok);
+  $('#hacer').innerHTML='<h1>Hacer</h1>'+l.map(r=>{
+    const d=E.dec[r.id],a=d.tipo?.startsWith('x:')?d.tipo.slice(2):'',h=a&&res(r,a),va=h?.estado==='cola';
+    return `<article class="enc${d.ok?' ok':''}${r.id===ult?' nueva':''}"><button class="abre" data-r="${e(r.id)}">${pic(r)}<span><b>${e(a||r.h)}</b><small>De «${e(r.t)}»</small></span></button><div class="acc">${a?`<button class="cta${va?' va':''}" data-v="${e(r.id)}">${va?'Preparando…':h?.estado==='fallo'?'No ha salido':h?'Ver':'Preparar'}</button>`:''}<button class="sec" data-ok="${e(r.id)}">${d.ok?'Reabrir':'Hecho'}</button></div></article>`}).join('')
+  +(l.length?'':'<p class="vacio">Manda un reel a Hacer: Poso te prepara la lista de la compra, los pasos o un guion.</p>');
+  $$('.abre').forEach(b=>b.onclick=()=>detalle(b.dataset.r));
+  $$('[data-v]').forEach(b=>b.onclick=()=>abreRes(b.dataset.v,E.dec[b.dataset.v].tipo.slice(2)));
+  $$('[data-ok]').forEach(b=>b.onclick=()=>{const d=E.dec[b.dataset.ok];d.ok=!d.ok;todo()});
 }
 function todo(ult){ocupado=false;guarda();buzon();triar();saber(ult);hacer(ult);const h=new Set(de('hacer').filter(r=>!E.dec[r.id].ok).map(r=>E.dec[r.id].tipo==='skill'?'skill':r.id)).size;$('[data-ir=buzon]').innerHTML='Buzón'+(E.cola.length?` <b>${E.cola.length}</b>`:'');$('[data-ir=hacer]').innerHTML='Hacer'+(h?` <b>${h}</b>`:'')}
 
@@ -354,7 +399,7 @@ function suelta(c){
   k.classList.remove('lleva');b.classList.add('cerca');
   k.style.transform=`translate(${o.e+y.x+y.width/2-x.x-x.width/2}px,${o.f+y.y+y.height/2-x.y-x.height/2}px) scale(.12)`;k.style.opacity=0;
   const d=modo==='aprender'?{c:modo,amb:E.ambs[+c]}:modo==='hacer'?{c:modo,tipo:c}:{c};
-  setTimeout(()=>{const id=E.cola.shift();E.dec[id]=d;E.hist.push(id);modo='';todo(id);if(foco)($('.cajas button')||$('#ver')).focus({preventScroll:true})},quieto?0:300);
+  setTimeout(()=>{const id=E.cola.shift();E.dec[id]=d;E.hist.push(id);modo='';if(d.tipo?.startsWith('x:')&&!res(reel(id),d.tipo.slice(2)))pide(id,d.tipo.slice(2));todo(id);if(foco)($('.cajas button')||$('#ver')).focus({preventScroll:true})},quieto?0:300);
 }
 function arrastre(){
   const k=$('.viva'),bot=$$('.cajas [data-c]');let ini=null,dest=null;
@@ -373,5 +418,5 @@ function arrastre(){
   k.onpointercancel=vuelve;
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
-todo();ir('buzon');
+todo();ir('buzon');vigila();
 }</script></body></html>

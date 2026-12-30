@@ -1,4 +1,4 @@
-# La plantilla: qué cajas hay y qué se saca de un vídeo en cada una. Cámbialo y reinicia Poso.
+# La plantilla: qué cajas hay, qué se saca de un vídeo en cada una y qué puede hacer Poso con él. Cámbialo y reinicia Poso.
 idioma = "español"
 
 [cajas]
@@ -7,6 +7,17 @@ Conocimiento = "lo que enseña, explicado para poder aplicarlo"
 Lifestyle = "el hábito o plan, y cómo empezar"
 Recetas = "ingredientes con cantidades, pasos en orden y tiempos"
 
-# Acciones propias, además de Vídeo, Skill y Tarea. {reel} se cambia por lo que dice el vídeo.
-# [acciones]
-# "Lista de la compra" = "Haz la lista de la compra para dos personas con esta receta:\n\n{reel}"
+# Los botones de cada caja. «Tarea» sale siempre. Una caja que no esté aquí los enseña todos.
+[botones]
+Ideas = ["Cómo probarla"]
+Conocimiento = ["Pasos", "Guion", "Pregúntame"]
+Lifestyle = ["Pasos"]
+Recetas = ["Lista de la compra"]
+
+# Lo que se le pide a la IA con cada botón. {reel} se cambia por lo que dice el vídeo.
+[acciones]
+"Lista de la compra" = "Haz la lista de la compra de esta receta: una casilla por ingrediente, con su cantidad, agrupados por secciones del súper. Si una cantidad no se dice, calcúlala y pon «aprox.». Di arriba para cuántas personas es.\n\n{reel}"
+"Pasos" = "Conviértelo en pasos para hacerlo hoy: de 3 a 7 casillas en orden, cada una con una sola acción concreta. El primero se tiene que poder acabar en cinco minutos.\n\n{reel}"
+"Guion" = "Escribe el guion de un vídeo mío de 30 segundos que use el mismo gancho y la misma estructura, sin copiar frases ni imágenes. Un apartado por tramo de segundos, y en cada uno: qué se ve, qué se dice y qué texto sale en pantalla. Si no sé de qué va mi vídeo, propón un tema cercano al del reel.\n\n{reel}"
+"Cómo probarla" = "Dime cómo saber esta semana si esta idea merece la pena, sin construir nada. Tres apartados cortos: para quién es, la prueba más barata (de 3 a 5 casillas) y qué resultado me diría que la deje.\n\n{reel}"
+"Pregúntame" = "Hazme cinco preguntas para comprobar si lo he entendido y no olvidarlo, de la más fácil a la más difícil, con su respuesta corta. Solo las preguntas, sin apartados ni consejos.\n\n{reel}"

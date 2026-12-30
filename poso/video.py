@@ -18,6 +18,22 @@ _SITIOS = (
 _URL = re.compile(r"https?://[^\s<>\"]+", re.I)
 
 
+# YouTube da la imagen y el sonido por separado: se bajan los dos y se unen aquí, sin pedir que nadie instale ffmpeg
+_FORMATO = ("b[ext=mp4]/b/(bv[ext=mp4][vcodec^=avc1][protocol=https],ba[ext=m4a][protocol=https])"
+            "/(bv[ext=mp4][protocol=https],ba[ext=m4a][protocol=https])")
+
+
+def _unir(imagen: Path, sonido: Path, destino: Path) -> None:
+    import av
+    with av.open(str(imagen)) as v, av.open(str(sonido)) as a, av.open(str(destino), "w") as sale:
+        pistas = [(c, p, sale.add_stream_from_template(p)) for c, p in ((v, v.streams.video[0]), (a, a.streams.audio[0]))]
+        for c, p, q in pistas:
+            for paquete in c.demux(p):
+                if paquete.dts is not None:
+                    paquete.stream = q
+                    sale.mux(paquete)
+
+
 class NoSeBaja(Exception):
     pass
 
@@ -56,13 +72,18 @@ class Descarga:
         (config.DATOS / "tmp").mkdir(parents=True, exist_ok=True)
         self._dir = tempfile.TemporaryDirectory(dir=config.DATOS / "tmp")
         try:
-            opciones = dict(quiet=True, no_warnings=True, noprogress=True, noplaylist=True, format="b[ext=mp4]/b",
-                            outtmpl=f"{self._dir.name}/v.%(ext)s", max_filesize=config.MAX_BYTES, socket_timeout=20,
+            opciones = dict(quiet=True, no_warnings=True, noprogress=True, noplaylist=True, format=_FORMATO, format_sort=["res:720"],
+                            outtmpl=f"{self._dir.name}/v.%(format_id)s.%(ext)s", max_filesize=config.MAX_BYTES, socket_timeout=20,
                             retries=1, cachedir=False,
                             match_filter=yt_dlp.utils.match_filter_func(f"!is_live & duration <=? {config.MAX_SEGUNDOS}"))
             with yt_dlp.YoutubeDL(opciones) as y:
                 info = y.extract_info(self.url, download=True) or {}
-            self.ruta = next(Path(self._dir.name).glob("v.*"), None)
+            partes = {p.suffix: p for p in Path(self._dir.name).glob("v.*")}
+            if len(partes) == 2 and {".mp4", ".m4a"} == set(partes):
+                self.ruta = Path(self._dir.name) / "todo.mp4"
+                _unir(partes[".mp4"], partes[".m4a"], self.ruta)
+            else:
+                self.ruta = next(iter(partes.values()), None)
             if not self.ruta or self.ruta.suffix not in (".mp4", ".webm", ".mov"):
                 raise NoSeBaja("no hay un vídeo que bajar, o es demasiado largo")
         except NoSeBaja:
@@ -74,7 +95,8 @@ class Descarga:
         self.autor = str(info.get("channel") or info.get("uploader_id") or info.get("uploader") or "")[:80]
         self.descripcion = str(info.get("description") or info.get("title") or "")[:3000]
         self.duracion = int(info.get("duration") or 0)
-        self._miniatura = str(info.get("thumbnail") or "")
+        otras = [str(t.get("url") or "") for t in reversed(info.get("thumbnails") or [])]   # la principal a veces no es JPEG
+        self._miniaturas = list(dict.fromkeys(u for u in [str(info.get("thumbnail") or ""), *(u for u in otras if ".jpg" in u)] if u))[:5]
         return self
 
     def __exit__(self, *_):
@@ -82,10 +104,12 @@ class Descarga:
 
     def portada(self, destino: Path) -> None:
         """La miniatura que da la plataforma. Si falla, el reel se queda sin imagen y ya está."""
-        try:
-            r = httpx.get(self._miniatura, timeout=15, follow_redirects=True)
+        for url in self._miniaturas:
+            try:
+                r = httpx.get(url, timeout=15, follow_redirects=True)
+            except (httpx.HTTPError, httpx.InvalidURL):
+                continue
             if r.status_code == 200 and r.content[:3] == b"\xff\xd8\xff" and len(r.content) < 3_000_000:
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 destino.write_bytes(r.content)
-        except (httpx.HTTPError, httpx.InvalidURL):
-            pass
+                return

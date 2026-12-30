@@ -1,0 +1,30 @@
+name: Algo falla
+description: Poso no hace lo que debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Antes de enviar, borra las claves, los enlaces de tu buzón y los nombres de otras personas.
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Qué hiciste
+      placeholder: Pegué un enlace de YouTube Shorts y pulsé «Añadir reel»
+    validations: {required: true}
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Qué esperabas y qué salió
+      description: Si hay un mensaje de error, pégalo.
+    validations: {required: true}
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema y versión de Python
+      placeholder: Windows 11, Python 3.12
+    validations: {required: true}
+  - type: input
+    id: ia
+    attributes:
+      label: Qué IA usas
+      placeholder: Gemini, Claude Code, Ollama…

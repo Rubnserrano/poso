@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tengo una duda
+    url: https://github.com/Rubnserrano/poso/discussions
+    about: Pregunta aquí cómo instalarlo o usarlo.
+  - name: Un problema de seguridad
+    url: https://github.com/Rubnserrano/poso/security/advisories/new
+    about: Avisa en privado.

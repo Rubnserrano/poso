@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS reel(id TEXT PRIMARY KEY, usuario TEXT NOT NULL REFER
   autor TEXT NOT NULL DEFAULT '', duracion INTEGER NOT NULL DEFAULT 0, fecha TEXT NOT NULL,
   estado TEXT NOT NULL DEFAULT 'cola', intentos INTEGER NOT NULL DEFAULT 0, espera REAL NOT NULL DEFAULT 0,
   visto INTEGER NOT NULL DEFAULT 0, ficha TEXT, UNIQUE(usuario, clave));
+CREATE TABLE IF NOT EXISTS encargo(reel TEXT NOT NULL REFERENCES reel(id) ON DELETE CASCADE, accion TEXT NOT NULL,
+  extra TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL DEFAULT 'cola', intentos INTEGER NOT NULL DEFAULT 0,
+  espera REAL NOT NULL DEFAULT 0, texto TEXT NOT NULL DEFAULT '', PRIMARY KEY(reel, accion));
 CREATE TABLE IF NOT EXISTS mensaje(id TEXT PRIMARY KEY, usuario TEXT NOT NULL REFERENCES usuario(id) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS ajuste(clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
 """
@@ -104,6 +107,21 @@ def anadir(con, uid: str, clave: str, url: str, dm: str = "", descripcion: str =
 def anotar(con, uid: str, ident: str, dm: str) -> bool:
     with con:
         return con.execute("UPDATE reel SET dm=? WHERE id=? AND usuario=?", (dm[:300], ident, uid)).rowcount == 1
+
+
+def encargar(con, uid: str, ident: str, accion: str, extra: str) -> str:
+    """Pide que la IA haga algo con un reel: «ok», «no» si no se puede o «limite». Repetirlo lo rehace."""
+    if not con.execute("SELECT 1 FROM reel WHERE id=? AND usuario=? AND estado<>'fallo'", (ident, uid)).fetchone():
+        return "no"
+    mes = f"encargos:{_huella(uid)}:{ahora()[:7]}"
+    van = int(ajuste(con, mes) or 0)
+    if van >= config.LIMITE_MES * 5:
+        return "limite"
+    ajuste(con, mes, str(van + 1))
+    with con:
+        con.execute("INSERT INTO encargo(reel,accion,extra) VALUES(?,?,?) ON CONFLICT(reel,accion) DO UPDATE SET "
+                    "extra=excluded.extra, estado='cola', intentos=0, espera=0", (ident, accion, extra[:300]))
+    return "ok"
 
 
 def _marca(uid: str) -> str:

@@ -308,3 +308,71 @@ def test_asistente_usuarios_y_direccion(monkeypatch):
     assert asistente._direccion() == "https://pc.x.ts.net:8472"
     monkeypatch.setattr(asistente, "_tailscale", lambda: "")
     assert asistente._direccion() == "http://localhost:8472"
+
+
+def test_encargos(mundo, monkeypatch):
+    mundo["mensajes"] = [mensaje(1)]
+    vuelta()
+    monkeypatch.setattr(ia, "ficha", lambda *a: dict(FICHA, voz="déjalo tapado"))
+    monkeypatch.setattr(video, "Descarga", Falsa)
+    c, otro = TestClient(web.app), TestClient(web.app)
+    c.get("/b/" + llave())
+    otro.get("/b/" + llave(uid="p2"))
+    ident = c.get("/api/datos").json()["reels"][0]["id"]
+    accion = config.BOTONES["Recetas"][0]
+    pide = lambda quien=c, **d: quien.post("/api/hacer", json=dict(dict(id=ident, accion=accion), **d), headers=ORIGEN).status_code  # noqa: E731
+    hecho = lambda: c.get("/api/datos").json()["reels"][0]["hecho"][accion]  # noqa: E731
+
+    def hace():
+        with db.conectar() as con:
+            con.execute("UPDATE encargo SET espera=0")
+            con.commit()
+            return cola.encargo(con)
+    assert pide(accion="Otra") == 400 and pide(otro) == 409 and pide() == 200
+    assert not hace()   # espera a que el reel esté analizado
+    analiza()
+    pedidos = []
+    monkeypatch.setattr(motores, "preguntar", lambda t, fotos, esquema: pedidos.append(t) or '{"texto": "- [ ] Arroz: 200 g"}')
+    motor(monkeypatch, "claude")
+    assert hace() and not hace() and hecho() == dict(estado="lista", texto="- [ ] Arroz: 200 g", extra="")
+    assert "déjalo tapado" in pedidos[0] and "{reel}" not in pedidos[0]
+    assert pide(extra="para 2") == 200 and hecho()["estado"] == "cola" and hace() and "para 2" in pedidos[1]
+
+    def falla(*a):
+        raise ia.Espera("429")
+    monkeypatch.setattr(motores, "preguntar", falla)
+    assert pide() == 200 and hace() and hace() and hecho()["estado"] == "cola" and hace() and hecho()["estado"] == "fallo"
+    for _ in range(config.LIMITE_MES * 5 - 3):
+        assert pide() == 200
+    assert pide() == 409
+    assert c.post("/api/borrar", headers=ORIGEN).status_code == 200
+    with db.conectar() as con:
+        assert not con.execute("SELECT 1 FROM encargo").fetchone()
+
+
+def test_plantilla():
+    assert set(config.BOTONES) <= set(config.CAJAS) and all(config.BOTONES.values())
+    assert all("{reel}" in t for t in config.ACCIONES.values())
+
+
+def test_une_imagen_y_sonido(tmp_path):
+    """YouTube los da por separado."""
+    import wave
+    av = pytest.importorskip("av")
+    with av.open(str(tmp_path / "v.mp4"), "w") as f:
+        p = f.add_stream("mpeg4", rate=25)
+        p.width, p.height, p.pix_fmt = 64, 64, "yuv420p"
+        f.mux([*p.encode(av.VideoFrame(64, 64, "yuv420p")), *p.encode(None)])
+    with wave.open(str(tmp_path / "a.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(b"\0\0" * 16000)
+    with av.open(str(tmp_path / "a.wav")) as de, av.open(str(tmp_path / "a.m4a"), "w", format="mp4") as f:
+        p = f.add_stream("aac", rate=16000)
+        for marco in de.decode(audio=0):
+            f.mux(p.encode(marco))
+        f.mux(p.encode(None))
+    video._unir(tmp_path / "v.mp4", tmp_path / "a.m4a", tmp_path / "todo.mp4")
+    with av.open(str(tmp_path / "todo.mp4")) as f:
+        assert sorted(s.type for s in f.streams) == ["audio", "video"]

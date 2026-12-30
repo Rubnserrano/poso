@@ -27,7 +27,7 @@ En Windows: `py empezar.py`
 
 **4. Pulsa «Añadir reel»** y pega un enlace de Instagram, TikTok o YouTube Shorts.
 
-**5. Decide:** Fuera, Aprender o Hacer. Ya está.
+**5. Decide:** Fuera, Aprender o Hacer. Si eliges Hacer, Poso te prepara la lista de la compra, los pasos o un guion.
 
 Si tienes Claude Code, Codex u OpenCode con la sesión iniciada, no hace falta ninguna clave. También vale una de Gemini, Claude, OpenAI, OpenCode u OpenRouter, o un modelo tuyo con Ollama.
 
@@ -40,4 +40,8 @@ Si tienes Claude Code, Codex u OpenCode con la sesión iniciada, no hace falta n
 | Otras cajas: estudio, trabajo, lo que sea | Cambia [`plantilla.toml`](plantilla.toml) y reinicia |
 | Todos los ajustes | [docs/configurar.md](docs/configurar.md) |
 
-Licencia MIT.
+## Contribuir
+
+Haz un fork, cámbialo y úsalo como quieras. Si algo falla o tienes una idea, [abre un issue](https://github.com/Rubnserrano/poso/issues/new/choose). Si quieres tocar el código, empieza por la [guía para contribuir](CONTRIBUTING.md).
+
+[Licencia MIT](LICENSE).

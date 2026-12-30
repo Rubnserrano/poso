@@ -56,7 +56,9 @@ def de_aqui(request: Request) -> None:
 
 def datos(con, uid: str) -> dict:
     u = con.execute("SELECT rev, estado FROM usuario WHERE id=?", (uid,)).fetchone()
-    reels = []
+    reels, hechos = [], {}
+    for h in con.execute("SELECT e.* FROM encargo e JOIN reel r ON r.id=e.reel WHERE r.usuario=?", (uid,)):
+        hechos.setdefault(h["reel"], {})[h["accion"]] = dict(estado=h["estado"], texto=h["texto"], extra=h["extra"])
     for r in con.execute("SELECT * FROM reel WHERE usuario=? ORDER BY fecha DESC, rowid DESC", (uid,)):
         f = json.loads(r["ficha"]) if r["ficha"] else {}
         desc = " ".join(r["descripcion"].split())
@@ -67,11 +69,11 @@ def datos(con, uid: str) -> dict:
             pend=r["estado"] == "cola", fallo=r["estado"] == "fallo", sinvideo=r["estado"] == "lista" and not r["visto"],
             tema="@" + r["autor"].lstrip("@") if r["autor"] else "", dur=f"{r['duracion'] // 60}:{r['duracion'] % 60:02d}" if r["duracion"] else "",
             dm=r["dm"], fecha=r["fecha"], url=r["url"], amb=f.get("caja") or "", h=f.get("tarea") or "Aplicar esto: " + idea,
-            puntos=f.get("puntos") or [],
+            puntos=f.get("puntos") or [], hecho=hechos.get(r["id"], {}),
             forma=[f"{n}: {f[c]}" for n, c in (("Gancho", "gancho"), ("Estructura", "estructura"), ("Imagen", "imagen")) if f.get(c)],
             img=f"/portada/{r['id']}" if (config.DATOS / "portadas" / f"{r['id']}.jpg").is_file() else ""))
     return dict(reels=reels, rev=u["rev"], estado=json.loads(u["estado"]) if u["estado"] else None,
-                cajas=list(config.CAJAS), acciones=config.ACCIONES, limite=config.LIMITE_MES, usados=db.usados(con, uid))
+                cajas=list(config.CAJAS), acciones=config.ACCIONES, botones=config.BOTONES, ia=not motores.problema(), limite=config.LIMITE_MES, usados=db.usados(con, uid))
 
 
 def _ia() -> str:
@@ -91,13 +93,17 @@ def inicio(request: Request):
         except HTTPException:
             return pagina("entrar.html", 401)
     # Escapado: un texto de fuera no puede cerrar el <script>
+    return _app("POSO", d)
+
+
+def _app(nombre: str, d: dict) -> HTMLResponse:
     j = re.sub("[<>&\u2028\u2029]", lambda m: f"\\u{ord(m[0]):04x}", json.dumps(d, ensure_ascii=False))
-    return HTMLResponse((WEB / "index.html").read_text(encoding="utf-8").replace("</head>", f"<script>window.POSO={j}</script></head>", 1))
+    return HTMLResponse((WEB / "index.html").read_text(encoding="utf-8").replace("</head>", f"<script>window.{nombre}={j}</script></head>", 1))
 
 
 @app.get("/demo")
 def demo():
-    return pagina("index.html")
+    return _app("PLANTILLA", dict(acciones=config.ACCIONES, botones=config.BOTONES))
 
 
 @app.get("/privacidad")
@@ -166,6 +172,22 @@ async def nota(request: Request):
         if not db.anotar(con, quien(request, con), str(c.get("id") or ""), dm):
             raise HTTPException(404, "no existe")
     return dict(dm=dm)
+
+
+@app.post("/api/hacer")
+async def hacer(request: Request):
+    de_aqui(request)
+    c = await cuerpo(request, 5000)
+    accion = str(c.get("accion") or "")
+    if accion not in config.ACCIONES:
+        raise HTTPException(400, "Ese botón ya no está en la plantilla.")
+    if falta := motores.problema():
+        raise HTTPException(409, falta)
+    with db.conectar() as con:
+        n = db.encargar(con, quien(request, con), str(c.get("id") or ""), accion, " ".join(str(c.get("extra") or "").split()))
+    if n != "ok":
+        raise HTTPException(409, "Este reel no se ha podido analizar." if n == "no" else "Has llegado al límite de encargos de este mes.")
+    return dict(ok=True)
 
 
 @app.post("/api/conector")

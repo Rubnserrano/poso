@@ -23,12 +23,15 @@ Para probarla con un vídeo: `python3 empezar.py probar URL`
 
 ## Las cajas
 
-Están en `plantilla.toml`, con lo que se saca del vídeo en cada una y tus propias acciones. Por ejemplo, para estudiar:
+Están en `plantilla.toml`: qué se saca del vídeo en cada una, qué botones tiene y qué se le pide a la IA con cada botón. Por ejemplo, para estudiar:
 
 ```toml
 [cajas]
 Temario = "el concepto, su definición y un ejemplo"
 Técnicas = "la técnica de estudio y cómo aplicarla"
+
+[botones]
+Temario = ["Tarjetas"]
 
 [acciones]
 "Tarjetas" = "Haz diez tarjetas de pregunta y respuesta con esto:\n\n{reel}"

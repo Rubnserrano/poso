@@ -1,4 +1,3 @@
 # Solo si la IA no es Gemini: sacar fotogramas y transcribir
-av>=14,<19  # la 19 rompe faster-whisper 1.2.1
 pillow>=11
 faster-whisper>=1.2

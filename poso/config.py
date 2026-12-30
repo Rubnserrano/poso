@@ -34,3 +34,4 @@ _p = tomllib.loads((RAIZ / "plantilla.toml").read_text(encoding="utf-8"))
 IDIOMA = _p.get("idioma", "español")
 CAJAS: dict[str, str] = _p["cajas"]
 ACCIONES: dict[str, str] = _p.get("acciones", {})
+BOTONES: dict[str, list[str]] = {c: [a for a in l if a in ACCIONES] for c, l in _p.get("botones", {}).items()}

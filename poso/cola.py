@@ -1,4 +1,4 @@
-"""La cola: de uno en uno, baja el vídeo, saca la ficha y lo borra."""
+"""La cola, de uno en uno: baja el vídeo, saca la ficha y lo borra. Y hace lo que se pide con los botones, que va primero."""
 import json
 import logging
 import time
@@ -45,11 +45,33 @@ def procesar(con, r) -> None:
         (config.DATOS / "portadas" / f"{r['id']}.jpg").unlink(missing_ok=True)
 
 
+def encargo(con) -> bool:
+    """Hace el siguiente encargo, si hay."""
+    r = con.execute("SELECT e.*, r.ficha, r.descripcion, r.dm FROM encargo e JOIN reel r ON r.id=e.reel "
+                    "WHERE e.estado='cola' AND e.espera<=? AND r.ficha IS NOT NULL ORDER BY e.espera, e.rowid LIMIT 1", (time.time(),)).fetchone()
+    if not r:
+        return False
+    try:
+        texto = ia.hacer(config.ACCIONES.get(r["accion"], r["accion"]), json.loads(r["ficha"]), r["descripcion"], r["dm"], r["extra"])
+        datos = dict(texto=texto, estado="lista")
+        log.info("%s: %s, hecho", r["reel"], r["accion"])
+    except (ia.Espera, ia.Rechazo) as e:   # hay alguien esperando: se prueba tres veces seguidas y se dice
+        n = r["intentos"] + 1
+        log.warning("%s: %s, intento %d fallido (%s)", r["reel"], r["accion"], n, e)
+        datos = dict(intentos=n, espera=time.time() + 10 * n, estado="fallo" if n >= 3 else "cola")
+    with con:   # si lo ha vuelto a pedir con otra cosa entre medias, vale lo último
+        con.execute(f"UPDATE encargo SET {','.join(k + '=?' for k in datos)} WHERE reel=? AND accion=? AND extra=?",
+                    (*datos.values(), r["reel"], r["accion"], r["extra"]))
+    return True
+
+
 def bucle() -> None:
     db.limpiar_temporales()
     while True:
         try:
             with db.conectar() as con:
+                if encargo(con):
+                    continue
                 r = con.execute("SELECT * FROM reel WHERE estado='cola' AND espera<=? ORDER BY fecha LIMIT 1",
                                 (time.time(),)).fetchone()
                 if r:
@@ -58,4 +80,4 @@ def bucle() -> None:
             log.exception("Incidencia en la cola")
             r = None
             time.sleep(30)
-        time.sleep(1 if r else 5)
+        time.sleep(1 if r else 2)

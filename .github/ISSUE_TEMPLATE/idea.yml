@@ -1,0 +1,22 @@
+name: Tengo una idea
+description: Un caso de uso, un botón, una mejora
+labels: [enhancement]
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: Qué te pasa ahora
+      description: El caso real, antes que la solución.
+      placeholder: Guardo muchos ejercicios y luego no sé cuáles hacer cada día
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué te gustaría
+    validations: {required: true}
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: ¿Te animas?
+      options:
+        - label: Puedo hacerlo yo
