@@ -261,20 +261,27 @@ def test_claude_y_compatibles(monkeypatch):
         ia.ficha(Path("v.mp4"), "d", "n", [])
 
 
+def programa(carpeta, nombre, codigo):
+    """Un programa de mentira en el PATH: con #! en Linux y Mac, y como .cmd en Windows (así los instala npm)"""
+    f = carpeta / nombre
+    f.write_text(f"#!{sys.executable}\n{codigo}", encoding="utf-8")
+    f.chmod(0o755)
+    if os.name == "nt":
+        (carpeta / f"{nombre}.cmd").write_text(f'@"{sys.executable}" "{f}" %*\n')
+
+
 def test_programas(monkeypatch, tmp_path):
     for nombre in ("claude", "codex", "opencode"):
         resultado = json.dumps(dict(type="result", is_error=False, result=json.dumps(FICHA)), separators=(",", ":")) if nombre == "claude" else json.dumps(FICHA)
-        f = tmp_path / nombre
-        f.write_text(f"#!{sys.executable}\nimport os, sys\nsys.stdin.read()\n"
-                     f"assert 'IA_CLAVE' not in os.environ and 'ZERNIO_API_KEY' not in os.environ\nprint({resultado!r})\n")
-        f.chmod(0o755)
+        programa(tmp_path, nombre, "import os, sys\nsys.stdin.read()\n"
+                 f"assert 'IA_CLAVE' not in os.environ and 'ZERNIO_API_KEY' not in os.environ\nprint({resultado!r})\n")
     monkeypatch.setenv("PATH", str(tmp_path))
     for nombre in ("claude-code", "codex", "opencode-app"):
         motor(monkeypatch, nombre, "")
         assert not motores.problema() and ia.ficha(Path("v.mp4"), "d", "n", [])["titulo"] == "Arroz"
     monkeypatch.setattr(config, "PERMITIDOS", {"*"})
     assert "personal" in motores.problema()
-    (tmp_path / "opencode").write_text("#!/bin/sh\nexit 1\n")
+    programa(tmp_path, "opencode", "raise SystemExit(1)\n")
     with pytest.raises(ia.Espera):
         ia.ficha(None, "d", "n", [])
 
@@ -284,7 +291,8 @@ def test_asistente_guarda(monkeypatch, tmp_path):
     env.write_text("# nota\nIA=gemini\nPUERTO=9000\n")
     monkeypatch.setattr(asistente, "ENV", env)
     asistente.guardar(IA="ollama", IA_MODELO="m\nPUERTO=1")
-    assert env.read_text() == "# nota\nIA=ollama\nPUERTO=9000\nIA_MODELO=m PUERTO=1\n" and env.stat().st_mode & 0o77 == 0
+    assert env.read_text() == "# nota\nIA=ollama\nPUERTO=9000\nIA_MODELO=m PUERTO=1\n"
+    assert os.name == "nt" or env.stat().st_mode & 0o77 == 0   # Windows no tiene estos permisos
 
 
 def test_se_puede_leer_el_audio(tmp_path):
