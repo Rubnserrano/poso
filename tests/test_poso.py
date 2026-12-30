@@ -160,12 +160,12 @@ def test_gemini(monkeypatch, tmp_path):
             return httpx.Response(200, json=dict(file=dict(name="files/1", uri="u", mimeType="video/mp4", state="ACTIVE")))
         if metodo == "DELETE":
             return httpx.Response(200, json={})
-        return httpx.Response(200, json=dict(candidates=[dict(content=dict(parts=[dict(text=json.dumps(dict(FICHA, caja="Inventada", igual_que="zz")))]))]))
+        return httpx.Response(200, json=dict(candidates=[dict(content=dict(parts=[dict(text=json.dumps(dict(FICHA, caja="Inventada", igual_que="zz", voz="hola  a todos")))]))]))
     monkeypatch.setattr(httpx, "request", lambda metodo, url, headers, timeout, **k: pedir(metodo, url, headers=headers, **k))
     v = tmp_path / "v.mp4"
     v.write_bytes(b"x")
     f = ia.ficha(v, "d", "n", [("aa", "otra")])
-    assert f["caja"] in config.CAJAS and f["igual_que"] == ""
+    assert f["caja"] in config.CAJAS and f["igual_que"] == "" and f["voz"] == "hola a todos"
     assert pedidos[-1][0] == "DELETE"
     for mala in (httpx.Response(429, text="cuota"), httpx.Response(400, json=dict(error=dict(message="API key not valid.")))):
         monkeypatch.setattr(httpx, "request", lambda *a, r=mala, **k: r)
@@ -176,7 +176,7 @@ def test_gemini(monkeypatch, tmp_path):
 def test_web_y_mcp(mundo, monkeypatch):
     mundo["mensajes"] = [mensaje(1, texto="</script><b>")]
     vuelta()
-    monkeypatch.setattr(ia, "ficha", lambda *a: FICHA)
+    monkeypatch.setattr(ia, "ficha", lambda *a: dict(FICHA, gancho="Empieza por el final", voz="déjalo tapado"))
     monkeypatch.setattr(video, "Descarga", Falsa)
     ident = analiza()["id"]
     c, otro = TestClient(web.app), TestClient(web.app)
@@ -197,9 +197,22 @@ def test_web_y_mcp(mundo, monkeypatch):
     pide = lambda r, m, **p: TestClient(web.app).post(r, json=dict(jsonrpc="2.0", id=1, method=m, params=p))  # noqa: E731
     assert pide(dir1, "ping").status_code == 404   # la anterior ya no vale
     assert pide("/mcp/" + llave(), "ping").status_code == 404   # la del buzón no sirve para la IA
-    assert len(pide(ruta, "tools/list").json()["result"]["tools"]) == 2
+    assert len(pide(ruta, "tools/list").json()["result"]["tools"]) == 3
     t = pide(ruta, "tools/call", name="buscar_guardado", arguments=dict(texto="ARROZ")).json()["result"]["content"][0]["text"]
-    assert json.loads(t)[0]["caja"] == "Recetas"
+    r = json.loads(t)
+    assert r["total"] == 1 and r["reels"][0]["caja"] == "Recetas" and r["reels"][0]["gancho"] == "Empieza por el final"
+    usa = lambda n, **a: json.loads(pide(ruta, "tools/call", name=n, arguments=a).json()["result"]["content"][0]["text"])  # noqa: E731
+    hoy = db.ahora()[:10]
+    assert usa("buscar_guardado", desde=hoy, hasta=hoy)["total"] == 1 and usa("buscar_guardado", hasta="2020-01-01")["total"] == 0
+    assert usa("buscar_guardado", texto="tapado")["total"] == 1   # solo sale en lo que se dice
+    assert usa("leer_transcripcion", id=ident)["transcripcion"] == "déjalo tapado" and "error" in usa("leer_transcripcion", id="otro")
+
+    nota = dict(id=ident, dm=" para  el domingo ")
+    assert c.post("/api/nota", json=nota).status_code == 403
+    assert otro.post("/api/nota", json=nota, headers=ORIGEN).status_code == 404   # la de otra persona no se toca
+    assert c.post("/api/nota", json=nota, headers=ORIGEN).json() == dict(dm="para el domingo")
+    assert usa("buscar_guardado")["reels"][0]["nota"] == c.get("/api/datos").json()["reels"][0]["dm"] == "para el domingo"
+    assert "voz" not in json.dumps(c.get("/api/datos").json())
     assert TestClient(web.app).post(ruta, json=dict(jsonrpc="2.0", method="notifications/initialized")).status_code == 202
 
     assert c.post("/api/borrar", headers=ORIGEN).status_code == 200
@@ -230,7 +243,8 @@ def test_claude_y_compatibles(monkeypatch):
     texto = dict(type="text", text=json.dumps(FICHA))
     respuestas += [httpx.Response(200, json=dict(stop_reason="end_turn", content=[dict(type="thinking", thinking=""), texto])),
                    httpx.Response(200, json=dict(stop_reason="refusal", content=[]))]
-    assert ia.ficha(Path("v.mp4"), "d", "n", [])["caja"] == "Recetas"
+    f = ia.ficha(Path("v.mp4"), "d", "n", [])
+    assert f["caja"] == "Recetas" and f["voz"] == "hola"
     contenido = pedidos[0][2]["messages"][0]["content"]
     assert contenido[0]["type"] == "image" and "hola" in contenido[1]["text"] and pedidos[0][1]["x-api-key"] == "x"
     with pytest.raises(ia.Rechazo):

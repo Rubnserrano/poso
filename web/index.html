@@ -253,7 +253,11 @@ const nota=r=>r.pend?'Aún se está analizando. La idea se cambiará sola cuando
 // Ficha de un reel
 function detalle(id){
   const r=reel(id),d=E.dec[id],donde=!d?'En el buzón':d.c==='fuera'?'Descartado':d.c==='aprender'?'En '+d.amb:'En Hacer';
-  abre(r.t,`<div class="port">${r.vid?`<video src="${e(r.vid)}" poster="${e(r.img)}" controls playsinline preload="none"></video>`:pic(r)}</div><p style="margin-top:12px">${e([r.tema,r.dur,donde].filter(Boolean).join(', '))}</p>${r.dm?`<p>«${e(r.dm)}»</p>`:''}<p style="font-size:18px;line-height:1.6;margin-top:14px"><mark>${e(idea(r))}</mark></p>${nota(r)?`<p>${nota(r)}</p>`:''}<ul>${r.puntos.map(p=>`<li>${e(p)}</li>`).join('')}</ul><div class="acc">${r.url?`<a class="sec" href="${e(r.url)}" target="_blank" rel="noopener">Ver el vídeo</a>`:''}<button class="sec" id="dx">Llevar a otra IA</button>${d?'<button class="sec" id="dv">Devolver al buzón</button>':''}</div>`);
+  abre(r.t,`<div class="port">${r.vid?`<video src="${e(r.vid)}" poster="${e(r.img)}" controls playsinline preload="none"></video>`:pic(r)}</div><p style="margin-top:12px">${e([r.tema,r.dur,donde].filter(Boolean).join(', '))}</p><p style="font-size:18px;line-height:1.6;margin-top:14px"><mark>${e(idea(r))}</mark></p>${nota(r)?`<p>${nota(r)}</p>`:''}<ul>${r.puntos.map(p=>`<li>${e(p)}</li>`).join('')}</ul><form id="fn"><label class="c">Tu nota<input type="text" id="an" maxlength="300" value="${e(r.dm)}" placeholder="Por qué lo guardaste"></label><button class="sec" id="gn" hidden>Guardar nota</button> <small id="fe" role="status"></small></form><div class="acc">${r.url?`<a class="sec" href="${e(r.url)}" target="_blank" rel="noopener">Ver el vídeo</a>`:''}<button class="sec" id="dx">Llevar a otra IA</button>${d?'<button class="sec" id="dv">Devolver al buzón</button>':''}</div>`);
+  $('#an').oninput=()=>{$('#gn').hidden=val('an')===r.dm;$('#fe').textContent=''};
+  $('#fn').onsubmit=async ev=>{ev.preventDefault();const dm=val('an');if(dm===r.dm)return;
+    if(REAL)try{const x=await manda('/api/nota',{id,dm});if(!x.ok)throw 0;r.dm=(await x.json()).dm}catch{$('#fe').textContent='No se ha podido guardar. Prueba otra vez.';return}else r.dm=dm;
+    if(!ocupado)todo();if($('#gn')){$('#gn').hidden=val('an')===r.dm;$('#fe').textContent='Guardada.'}};
   $('#dx').onclick=()=>exporta([r],r.t);
   if(d)$('#dv').onclick=()=>{delete E.dec[id];E.hist=E.hist.filter(x=>x!==id);E.cola.unshift(id);H.close();todo()};
 }

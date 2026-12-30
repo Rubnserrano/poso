@@ -1,4 +1,4 @@
-"""La base (SQLite). De cada reel se guarda la ficha, el enlace y una miniatura; el vídeo no."""
+"""La base (SQLite). De cada reel se guarda la ficha (con lo que se dice), el enlace y una miniatura; el vídeo no."""
 import hashlib
 import json
 import secrets
@@ -101,6 +101,11 @@ def anadir(con, uid: str, clave: str, url: str, dm: str = "", descripcion: str =
     return "nuevo"
 
 
+def anotar(con, uid: str, ident: str, dm: str) -> bool:
+    with con:
+        return con.execute("UPDATE reel SET dm=? WHERE id=? AND usuario=?", (dm[:300], ident, uid)).rowcount == 1
+
+
 def _marca(uid: str) -> str:
     return "borrado:" + _huella(uid)
 
@@ -122,7 +127,7 @@ def guardado(con, uid: str) -> list[dict]:
     """Lo que la persona ha decidido quedarse, con su caja: es lo único que ve su IA."""
     f = con.execute("SELECT estado FROM usuario WHERE id=?", (uid,)).fetchone()
     dec = json.loads(f["estado"])["dec"] if f and f["estado"] else {}
-    return [dict(id=r["id"], url=r["url"], dm=r["dm"], ficha=json.loads(r["ficha"]),
+    return [dict(id=r["id"], url=r["url"], dm=r["dm"], fecha=r["fecha"][:10], ficha=json.loads(r["ficha"]),
                  caja=dec[r["id"]].get("amb") or "Hacer")
             for r in con.execute("SELECT * FROM reel WHERE usuario=? AND ficha IS NOT NULL ORDER BY fecha DESC", (uid,))
             if dec.get(r["id"], {}).get("c") in ("aprender", "hacer")]

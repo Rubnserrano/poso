@@ -41,10 +41,10 @@ def _quitar(f: dict) -> None:
         pass   # Google los borra solos a las 48 h
 
 
-def _esquema() -> dict:
+def _esquema(voz: bool = False) -> dict:
     t = {"type": "string"}
     campos = dict(titulo=t, idea=t, caja={"type": "string", "enum": list(config.CAJAS)},
-                  puntos={"type": "array", "items": t}, tarea=t, gancho=t, estructura=t, imagen=t, igual_que=t)
+                  puntos={"type": "array", "items": t}, tarea=t, gancho=t, estructura=t, imagen=t, igual_que=t, **(dict(voz=t) if voz else {}))
     return {"type": "object", "properties": campos, "required": list(campos), "additionalProperties": False}
 
 
@@ -75,7 +75,9 @@ def _gemini(ruta: Path | None, instrucciones: str) -> str:
     archivo = _subir(ruta) if ruta else None
     try:
         partes = [{"file_data": {"mime_type": archivo["mimeType"], "file_uri": archivo["uri"]}}] if archivo else []
-        esquema = {k: v for k, v in _esquema().items() if k != "additionalProperties"}
+        if archivo:   # las demás IAs reciben la transcripción ya hecha; esta oye el vídeo
+            instrucciones += "\n\nAdemás, voz: lo que se dice en el vídeo, palabra por palabra y en su idioma. Vacío si no habla nadie."
+        esquema = {k: v for k, v in _esquema(voz=bool(archivo)).items() if k != "additionalProperties"}
         r = _pedir("POST", f"{motores.url()}/v1beta/models/{motores.modelo()}:generateContent", json={
             "contents": [{"role": "user", "parts": [*partes, {"text": instrucciones}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": esquema}}).json()
@@ -87,6 +89,7 @@ def _gemini(ruta: Path | None, instrucciones: str) -> str:
 
 def ficha(ruta: Path | None, descripcion: str, dm: str, ideas: list[tuple[str, str]]) -> dict:
     solo_texto = "la descripción (el vídeo no está disponible: no supongas qué se ve en él)"
+    voz = ""
     try:
         if motores.actual().tipo == "gemini":
             texto = _gemini(ruta, _instrucciones(descripcion, dm, ideas, "el vídeo y su descripción" if ruta else solo_texto))
@@ -99,7 +102,8 @@ def ficha(ruta: Path | None, descripcion: str, dm: str, ideas: list[tuple[str, s
                 pide += f"\nTranscripción: {json.dumps(voz or '(no se oye a nadie hablar)', ensure_ascii=False)}"
             pide += "\n\nNo uses herramientas. Responde solo con un objeto JSON, sin nada más, con esta forma:\n" + json.dumps(_esquema(), ensure_ascii=False)
             texto = motores.preguntar(pide, fotos, _esquema())
-        return limpiar(_json(texto), {i for i, _ in ideas})
+        f = _json(texto)
+        return limpiar(f, {i for i, _ in ideas}) | dict(voz=" ".join(str(voz or f.get("voz") or "").split())[:20000] if ruta else "")
     except (KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
         raise Rechazo(f"respuesta no válida ({type(e).__name__})") from e
 

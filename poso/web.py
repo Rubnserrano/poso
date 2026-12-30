@@ -157,6 +157,17 @@ async def anadir(request: Request):
     return dict(ok=True)
 
 
+@app.post("/api/nota")
+async def nota(request: Request):
+    de_aqui(request)
+    c = await cuerpo(request, 5000)
+    dm = " ".join(str(c.get("dm") or "").split())[:300]
+    with db.conectar() as con:
+        if not db.anotar(con, quien(request, con), str(c.get("id") or ""), dm):
+            raise HTTPException(404, "no existe")
+    return dict(dm=dm)
+
+
 @app.post("/api/conector")
 def conector(request: Request):
     de_aqui(request)

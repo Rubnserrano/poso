@@ -58,6 +58,12 @@ La primera orden pregunta la IA, pone el HTTPS y da tu enlace; Poso vuelve a arr
 
 En «Lo que sé», «Conectar con tu IA» crea una dirección MCP secreta y de solo lectura para Claude o ChatGPT. Hace falta que Poso esté en una dirección pública con HTTPS.
 
+De cada reel que te quedas ve la idea, los puntos, el gancho, la estructura, la imagen, tu nota, la fecha y lo que se dice. Puedes pedirle:
+
+- «¿Qué guardé este mes?»
+- «Busca los mejores ganchos que he guardado y dime qué tienen en común.»
+- «Hazme un guion con lo que funciona en mis vídeos de cocina.»
+
 ## Antes de abrirlo a otras personas
 
 - `yt-dlp` no es oficial: puede fallar o quedar bloqueado, sobre todo desde servidores. Entonces la ficha sale de la descripción y se avisa.
