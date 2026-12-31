@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Poso: usa los reels que guardas</title>
+<meta name="description" content="Te mandas el reel por mensaje a otra cuenta, la de tu Poso. Él lo ve y te saca la idea. Código abierto, con la IA que ya tienes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090706">
+<link rel="canonical" href="https://rubnserrano.github.io/poso/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Guardas reels y no los vuelves a ver">
+<meta property="og:description" content="Te mandas el reel por mensaje a otra cuenta, la de tu Poso. Él lo ve y te saca la idea.">
+<meta property="og:url" content="https://rubnserrano.github.io/poso/">
+<meta property="og:image" content="https://rubnserrano.github.io/poso/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090706'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffe14a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=JetBrains+Mono:wght@500&family=Rethink+Sans:wght@700&display=swap">
+<style>
+:root{--bg:#090706;--pan:#141110;--pan2:#1f1b18;--lin:#322c27;--ink:#f4efe6;--dim:#a39b90;--ac:#ffe14a;--mg:clamp(20px,5vw,88px);--frena:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.fin b{font-family:"Rethink Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,92px)}
+p{margin:0;color:var(--dim);max-width:46ch;text-wrap:pretty}p b,p strong{color:var(--ink);font-weight:600}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-color:#6b6259}a:hover{text-decoration-color:var(--ac)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.seccion{padding:clamp(88px,13vw,190px) var(--mg) 0;scroll-margin-top:calc(-1*clamp(20px,8vw,120px));max-width:1560px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .35s var(--frena),background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.si{background:var(--ac);color:#171200}.btn.no{background:var(--pan2);border:1px solid var(--lin)}
+.btn.no:hover{background:#2a2521}
+
+/* El punto: cierra cada título y, mientras lees, vuelve al logo */
+.pt{display:inline-block;width:.19em;height:.19em;margin-left:.05em;border-radius:50%;background:var(--ac)}
+.vivo .pt{background:none}
+#punto{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;z-index:9;pointer-events:none;display:none;will-change:transform;background:radial-gradient(circle at 36% 30%,#fff3a6,#ffe14a 42%,#f2c81c)}
+.vivo #punto{display:block}
+
+header{position:fixed;inset:0 0 auto;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:14px var(--mg);background:linear-gradient(#090706 55%,#09070600)}
+.logo{font-size:28px;text-decoration:none;padding:8px 0}
+header nav{display:flex;gap:26px;align-items:center}header nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}header nav a:hover{color:var(--ac)}
+
+/* Portada */
+.portada{position:relative;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--mg) clamp(40px,7vh,84px);overflow:clip}
+.portada h1{font-size:clamp(50px,9vw,148px);max-width:9.4em;position:relative}
+.portada p{font-size:clamp(18px,1.5vw,22px);margin:28px 0 30px;max-width:39ch;position:relative}
+.accion{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.muro{position:absolute;inset:-12% -8% -4% 20%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;align-content:start;transform:perspective(1300px) rotateY(-24deg) rotateX(7deg) rotate(2deg);transform-origin:70% 40%;-webkit-mask:linear-gradient(80deg,#0000 12%,#000 62%),linear-gradient(#000 45%,#0000 88%);-webkit-mask-composite:source-in;mask:linear-gradient(80deg,#0000 12%,#000 62%) intersect,linear-gradient(#000 45%,#0000 88%)}
+.muro i{display:block;aspect-ratio:3/4.4;border-radius:12px;overflow:hidden;opacity:.34;transition:opacity 1.1s}
+.muro i:hover{opacity:1;transition-duration:.12s}
+.muro svg{width:100%;height:100%;display:block}
+.vivo .muro i{animation:apaga 1.1s calc(.25s + var(--r)*1.1s) backwards}
+@keyframes apaga{from,30%{opacity:.95}42%{opacity:.4}50%{opacity:.8}}
+
+/* Demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(32px,6vw,110px);align-items:center}
+.demo p{margin-top:26px;font-size:20px}
+.tres{list-style:none;margin:44px 0 0;padding:0;max-width:560px}
+.tres li{display:grid;grid-template-columns:7.2em 1fr;gap:18px;padding:19px 0;border-top:1px solid var(--lin);align-items:baseline}
+.tres b{font:700 25px/1 "Rethink Sans",sans-serif;letter-spacing:-.03em}.tres span{color:var(--dim)}
+.movil{border:1px solid #4a4138;border-radius:54px;padding:11px;background:linear-gradient(140deg,#3a322b,#14100e 30%,#241e1a);box-shadow:0 50px 90px -30px #000;justify-self:center;width:100%;max-width:412px}
+.movil iframe{display:block;width:100%;height:min(780px,82svh);min-height:600px;border:0;border-radius:43px;background:var(--bg)}
+
+/* Tu IA lo usa */
+.cab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(36px,5vw,68px)}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+.term{background:#110e0c;border:1px solid #3d352e;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -30px #000;position:relative;z-index:1;margin:54px -12px 0 0;font-size:clamp(12.5px,1.05vw,16px)}
+.term header,.web>header{all:unset}
+.barra{display:block;padding:12px 20px;background:#1c1815;color:var(--dim);font-size:.86em}
+.term pre{margin:0;padding:20px 20px 26px;line-height:1.72;white-space:pre-wrap;min-height:20.6em}
+.term .q{display:block;border:1px solid #4a4138;border-radius:12px;padding:9px 14px;margin-bottom:12px;min-height:calc(3.44em + 20px)}
+.term .l{display:block;transition:opacity .25s,transform .4s var(--frena)}
+.am{color:var(--ac)}.gr{color:var(--dim)}.me{color:#e59482;background:#e0846f1c}.ma{color:#a3d38f;background:#9fd08a1c}
+.vivo .term:not(.fin) .l:not(.on){opacity:0;transform:translateY(8px)}
+.lado .web{container-type:inline-size;background:#101418;border:1px solid #2c343d;border-radius:18px;overflow:hidden}
+.wi{aspect-ratio:1100/760;padding:5.8cqw 4.4cqw;color:#eef1f4}
+.wi strong{display:block;font:600 5.8cqw/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.03em;max-width:12ch}
+.wi em{display:block;font:400 1.85cqw/1.4 "Hanken Grotesk",sans-serif;color:#9aa5b1;margin:1.7cqw 0 2.5cqw}
+.wi u{display:inline-block;text-decoration:none;font:600 1.6cqw/1 "Hanken Grotesk",sans-serif;padding:1.4cqw 2.4cqw;border-radius:1.1cqw;background:#4f8cff;color:#fff}
+.wi div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin-top:4.6cqw}
+.wi span{background:#1a2027;border-radius:1.6cqw;padding:2.4cqw;font:600 2cqw/1.3 "Hanken Grotesk",sans-serif}
+.wi small{display:block;font:400 1.45cqw/1.4 "Hanken Grotesk",sans-serif;color:#9aa5b1;margin-top:.4cqw}
+.wi s{display:block;width:4cqw;height:4cqw;border-radius:1.1cqw;background:#4f8cff;margin-bottom:1.6cqw}
+.antes>*{animation:ap 1s linear both}
+.desp{--f:cubic-bezier(.16,1,.3,1);--a:cubic-bezier(.34,1.56,.64,1)}
+.desp s{background:#2b4470;animation:as .6s var(--a) calc(var(--e,.3s) + .2s) backwards}
+.desp strong{animation:ap .8s var(--f) backwards}.desp em{animation:ap .8s var(--f) .12s backwards}
+.desp span{animation:ap .8s var(--f) var(--e,.3s) backwards}.desp span:nth-child(2){--e:.39s}.desp span:nth-child(3){--e:.48s}
+.desp u{box-shadow:0 0 3.3cqw #4f8cff73;animation:ap .7s var(--f) .6s backwards,en .9s ease-out .9s backwards}
+@keyframes ap{from{opacity:0;transform:translateY(2.6cqw)}}@keyframes as{from{transform:translateY(1.1cqw) scale(.7) rotate(-10deg)}}@keyframes en{from{box-shadow:0 0 0 #4f8cff00}}
+.elige{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;padding-left:26px}
+.elige button{min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;font-size:16px;color:var(--dim)}
+.elige [aria-pressed=true]{background:var(--ink);color:#171200}
+.notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 60px;margin-top:44px;align-items:start}
+
+/* Para qué */
+.usos{margin-top:clamp(36px,5vw,72px)}
+.uso{display:grid;grid-template-columns:minmax(0,1.05fr) 196px minmax(0,1.35fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(32px,4vw,58px) 0;border-top:1px solid var(--lin)}
+.uso h3{font-size:clamp(32px,3.5vw,54px)}.uso p{margin-top:14px}
+.reel{border-radius:20px;overflow:hidden;background:var(--pan2);transition:transform .6s var(--frena);transform:rotate(-3deg)}.uso:nth-child(2) .reel{transform:rotate(2.5deg)}
+.uso:hover .reel{transform:none}
+.reel svg{display:block;width:100%;height:150px}.reel b{display:block;padding:13px 15px 16px;font-size:16px;line-height:1.25;font-weight:600}
+.sale{background:var(--pan);border:1px solid var(--lin);border-radius:22px;padding:24px 26px;font-size:17px;line-height:1.45}
+.sale h4{margin:0 0 10px;font:700 20px/1.1 "Rethink Sans",sans-serif;letter-spacing:-.03em}
+.sale ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.sale li{display:flex;gap:12px}
+.sale .c li:before{content:"";flex:none;width:19px;height:19px;border:2px solid #8b8176;border-radius:6px;margin-top:2px}
+.sale dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.sale dt{color:var(--dim);white-space:nowrap}.sale dd{margin:0}
+.sale q{quotes:none;font:700 clamp(23px,2.1vw,31px)/1.42 "Rethink Sans",sans-serif;letter-spacing:-.03em;background:var(--ac);color:#171200;padding:.06em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sale q+small{display:block;margin-top:16px;color:var(--dim);font-size:16px}
+
+/* Es tuyo */
+.sitios{display:block;width:100%;height:auto;margin:clamp(20px,3vw,50px) 0 8px;overflow:visible}
+.sitios text{font:700 27px "Rethink Sans",sans-serif;letter-spacing:-.03em;fill:var(--ink);text-anchor:middle}
+.vivo .led{animation:led 1.7s calc(var(--n)*-.37s) steps(2,jump-none) infinite}@keyframes led{from{opacity:.2}}
+
+/* Empieza */
+.orden{margin:clamp(30px,4vw,54px) 0 26px;display:flex;align-items:center;gap:18px;background:var(--pan);border:1px solid var(--lin);border-radius:24px;padding:22px 24px 22px 30px;max-width:850px}
+.orden pre{margin:0;flex:1;font-size:clamp(13px,1.35vw,19px);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.fin{padding-top:clamp(80px,11vw,170px)}
+.fin b{display:block;font-size:clamp(120px,31vw,520px);line-height:.8;letter-spacing:-.06em;margin-left:-.04em}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:44px var(--mg) 40px;max-width:1560px;margin:auto;font-size:16px;color:var(--dim)}footer a{color:var(--dim);padding:6px 0}footer span{margin-left:auto;padding:6px 0}
+
+dialog{border:0;padding:0;background:none;width:min(1200px,94vw);max-width:none;color:var(--ink)}dialog::backdrop{background:#050403eb}
+dialog video{display:block;width:100%;border-radius:20px;background:#000}dialog .btn{margin:14px auto 0;display:flex}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ header nav a:first-child{display:none}
+ .muro{inset:-4% -34% 18% -6%;grid-template-columns:repeat(5,1fr);gap:9px;-webkit-mask:linear-gradient(#000 25%,#0000 78%);mask:linear-gradient(#000 25%,#0000 78%)}
+ .demo,.cab,.escena,.notas,.uso{grid-template-columns:minmax(0,1fr)}
+ .term{margin:0 0 16px}.sitios text{font-size:46px}.elige{padding-left:0}.uso{gap:26px}.reel{width:196px}
+ .movil iframe{height:680px}
+ .orden{flex-direction:column;align-items:stretch;padding:20px}
+ footer span{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="#inicio" aria-label="Poso, al principio">Poso<span class="pt" data-logo></span></a><nav aria-label="Principal"><a href="#empieza">Instalar</a><a href="https://github.com/rubnserrano/poso">GitHub</a></nav></header>
+<main>
+<section class="portada" id="inicio">
+ <div class="muro" aria-hidden="true"></div>
+ <h1>Guardas reels y no los vuelves a ver<span class="pt"></span></h1>
+ <p>Te mandas el reel por mensaje a otra cuenta, la de tu <b>Poso</b>. Él lo ve y te saca la idea.</p>
+ <div class="accion"><a class="btn si" href="#demo">Probar la demo</a><button class="btn no" id="ver">Ver el vídeo, 43 s</button></div>
+</section>
+
+<section class="seccion demo" id="demo">
+ <div><h2>Pruébalo sin instalar nada<span class="pt"></span></h2>
+ <p>Este es Poso, con reels de ejemplo. Toca «Empezar a decidir».</p>
+ <ul class="tres"><li><b>Fuera</b><span>No vale. Un gesto y a otra cosa.</span></li><li><b>Aprender</b><span>La idea se queda en su caja, en una frase.</span></li><li><b>Hacer</b><span>Poso te prepara el encargo, el guion o la prueba.</span></li></ul></div>
+ <div class="movil"><iframe src="demo/" title="Demo de Poso con reels de ejemplo" loading="lazy"></iframe></div>
+</section>
+
+<section class="seccion" id="mcp">
+ <div class="cab"><h2>Tu IA usa lo que guardas<span class="pt"></span></h2><p>Poso se conecta por MCP. Tu IA busca el reel, lee lo que dice y lo aplica en tu proyecto.</p></div>
+ <div class="escena">
+  <div class="term" id="term"><span class="barra mono">claude · mi-web</span><pre><span class="q"><span class="am">&gt;</span> <span id="escribe">Aplica a mi web la animación que guardé ayer</span></span><span class="l"><span class="am">●</span> poso · buscar_guardado<span class="gr">(animación)</span></span><span class="l"><span class="gr">  └</span> <span class="am">«para la web nueva»</span></span><span class="l"><span class="am">●</span> poso · leer_transcripcion</span><span class="l"><span class="am">●</span> Editar estilo.css  <span class="ma">+37</span> <span class="me">−3</span></span><span class="l me">  - aparecer 0.5s linear</span><span class="l ma">  + aparecer 0.8s var(--frenar)</span><span class="l ma">  + asentarse 0.6s var(--asentar)</span><span class="l"><span class="am">●</span> Ya está aplicada en estilo.css</span></pre></div>
+  <div class="lado"><div class="web"><span class="barra mono">mi-web</span><div id="web" role="img" aria-label="La web de ejemplo, con un título, un botón y tres tarjetas"></div></div>
+  <div class="elige" role="group" aria-label="Comparar la animación"><button data-v="antes" aria-pressed="false">Antes</button><button data-v="desp" aria-pressed="true">Después</button></div></div>
+ </div>
+ <div class="notas"><p>Es una prueba real con Claude Code: tardó 37 segundos y aquí va resumida. La animación de «Después» es la que escribió.</p><p>También puedes conectar Claude o ChatGPT. Solo pueden leer: no cambian nada de tu Poso. <a href="https://github.com/rubnserrano/poso/blob/main/docs/configurar.md#conectar-tu-ia-al-buzón">Cómo conectarlo</a></p></div>
+</section>
+
+<section class="seccion" id="usos">
+ <h2>De un reel a algo hecho<span class="pt"></span></h2>
+ <div class="usos">
+  <article class="uso"><div><h3>Si programas</h3><p>Un encargo listo para pegárselo a tu asistente de código.</p></div><div class="reel" data-d="curva"><b>Animaciones que la IA no hace si no se las pides</b></div>
+   <div class="sale"><h4>Llevarlo a mi proyecto</h4><ul class="c"><li>Aceleran al salir y frenan al llegar</li><li>Los elementos entran uno detrás de otro</li><li>Se respeta «reducir movimiento» del sistema</li></ul></div></article>
+  <article class="uso"><div><h3>Si creas contenido</h3><p>El mismo gancho, con tu tema y segundo a segundo.</p></div><div class="reel" data-d="claqueta"><b>El error de los 3 primeros segundos</b></div>
+   <div class="sale"><h4>Guion</h4><dl><dt>0 a 3 s</dt><dd>El resultado final, a pantalla completa</dd><dt>3 a 20 s</dt><dd>Tres cortes rápidos de cómo lo hiciste</dd><dt>20 a 30 s</dt><dd>Otra vez el resultado</dd></dl></div></article>
+  <article class="uso"><div><h3>Si diseñas</h3><p>Buscas «portada» y sale la idea, con el reel del que viene.</p></div><div class="reel" data-d="letra"><b>Un solo tamaño manda</b></div>
+   <div class="sale"><q>Haz un solo texto tres veces más grande que los demás: es lo que se leerá.</q><small>Diseño, de 1 reel</small></div></article>
+ </div>
+</section>
+
+<section class="seccion" id="tuyo">
+ <div class="cab"><h2>Es tuyo de verdad<span class="pt"></span></h2><p>Lo montas en tu ordenador o en tu servidor, y lo abres en el móvil. Lo que guardas se queda ahí.</p></div>
+ <svg class="sitios" viewBox="0 0 1200 400" role="img" aria-label="Un portátil y un servidor conectados a un móvil">
+  <g fill="none" stroke="#5a5047" stroke-width="3"><path id="k1" d="M330 270C420 370 500 350 566 262"/><path id="k2" d="M690 262C770 360 880 360 960 240"/></g>
+  <g class="pul"><circle r="8" fill="#ffe14a"><animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .3 1"><mpath href="#k1"/></animateMotion></circle><circle r="8" fill="#ffe14a"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .3 1"><mpath href="#k2"/></animateMotion></circle></g>
+  <g><rect x="70" y="62" width="270" height="178" rx="14" fill="#141110" stroke="#6a5f54" stroke-width="4"/><path d="M34 246h342l-20 26H54z" fill="#4a4138"/><text x="98" y="138" style="text-anchor:start;font-size:62px">9</text><rect x="146" y="102" width="92" height="12" rx="6" fill="#a39b90"/><rect x="146" y="122" width="66" height="12" rx="6" fill="#a39b90"/><rect x="98" y="164" width="214" height="34" rx="17" fill="#ffe14a"/></g>
+  <g id="serv"></g>
+  <g><rect x="960" y="40" width="128" height="250" rx="24" fill="#141110" stroke="#6a5f54" stroke-width="4"/><rect x="978" y="66" width="92" height="100" rx="12" fill="#22303a"/><path d="M992 148c26 0 18-54 40-56 8 0 10 8 22 6" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round"/><circle cx="1056" cy="96" r="8" fill="#ffe14a"/><rect x="978" y="180" width="92" height="9" rx="4" fill="#a39b90"/><rect x="978" y="196" width="62" height="9" rx="4" fill="#a39b90"/><rect x="978" y="232" width="92" height="30" rx="15" fill="#ffe14a"/></g>
+  <text x="205" y="345">Tu ordenador</text><text x="628" y="345">o tu servidor</text><text x="1024" y="345">y tu móvil</text>
+ </svg>
+ <div class="notas"><p><b>Con la IA que ya tienes.</b> Claude Code, Codex u OpenCode, sin claves. O una clave de Gemini, Claude, OpenAI, OpenCode u OpenRouter.</p><p><b>O sin que salga nada.</b> El reel pasa por la IA que elijas para sacar la idea. Si eliges un modelo tuyo con Ollama, se queda en tu máquina.</p></div>
+</section>
+
+<section class="seccion" id="empieza">
+ <h2>Empieza con tres líneas<span class="pt"></span></h2>
+ <div class="orden"><pre id="orden">git clone https://github.com/rubnserrano/poso
+cd poso
+python3 empezar.py</pre><button class="btn si" id="copia">Copiar</button></div>
+ <p>Necesitas Git y Python 3.11 o posterior. La primera vez se instala solo; en Windows, la última línea es <code>py empezar.py</code>.</p>
+ <p style="margin-top:14px">Los mensajes directos pasan por Zernio, un servicio externo con plan gratuito. Sin él, pegas el enlace del reel.</p>
+ <div class="accion" style="margin-top:34px"><a class="btn no" href="https://github.com/rubnserrano/poso/fork"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="4" cy="4" r="2.6"/><circle cx="16" cy="4" r="2.6"/><circle cx="10" cy="18" r="2.6"/><path d="M4 7c0 4 6 2.5 6 8M16 7c0 4-6 2.5-6 8"/></svg>Haz un fork</a><a class="btn no" href="https://github.com/rubnserrano/poso/blob/main/docs/guia.md">Leer la guía</a></div>
+</section>
+<section class="seccion fin" aria-hidden="true"><b>Poso<span class="pt"></span></b></section>
+</main>
+<footer><a href="https://github.com/rubnserrano/poso">Código</a><a href="https://github.com/rubnserrano/poso/blob/main/CONTRIBUTING.md">Contribuir</a><a href="https://github.com/rubnserrano/poso/blob/main/LICENSE">Licencia MIT</a><span>Voz del vídeo generada con IA (ElevenLabs)</span></footer>
+<dialog id="peli" aria-label="Vídeo de Poso"><video controls playsinline preload="none" poster="portada.jpg" src="poso.mp4"></video><form method="dialog"><button class="btn no">Cerrar</button></form></dialog>
+<div id="punto" aria-hidden="true"></div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!quieto)document.documentElement.classList.add('vivo');
+// Dibujos de los reels de ejemplo (los mismos que en la app)
+const T='fill="none" stroke="#f4efe6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"',A='fill="#ffe14a"';
+const dib=(d,f)=>`<svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-400" width="720" height="1000" fill="${f}"/>${d}</svg>`;
+const D={claqueta:dib(`<rect x="88" y="84" width="144" height="88" rx="10" ${T}/><path d="M86 74l140-34 6 24-140 34z" ${A}/><path d="M148 110v36l32-18z" ${T}/>`,'#2c2a35'),
+curva:dib(`<path d="M104 48v124h118" ${T}/><path d="M112 164C158 164 150 66 174 62q12-2 17 7t14 5" ${T}/><circle cx="212" cy="76" r="17" ${A}/>`,'#22303a'),
+foco:dib(`<path d="M132 134c-34-30-22-88 28-88s62 58 28 88z" ${A}/><path d="M136 152h48M144 170h32" ${T}/>`,'#2a3036'),
+ojo:dib(`<path d="M88 106q72-70 144 0q-72 70-144 0z" ${T}/><circle cx="160" cy="106" r="24" ${A}/>`,'#352629'),
+letra:dib(`<path d="M96 50h92v28h-31v90h-30V78H96z" ${A}/><path d="M200 104h30M200 134h30M200 164h18" ${T}/>`,'#352629'),
+crono:dib(`<circle cx="160" cy="118" r="58" ${T}/><path d="M160 118V60a58 58 0 0 1 50 29z" ${A}/><path d="M160 60V40M144 38h32" ${T}/>`,'#3a3022'),
+terminal:dib(`<path d="M104 76l28 28-28 28" ${T}/><rect x="146" y="126" width="72" height="14" rx="4" ${A}/>`,'#2b3024')};
+const N=Object.keys(D);$('.muro').innerHTML=Array.from({length:40},(_,i)=>`<i style="--r:${(Math.sin(i*12.9898)*43758.5453%1+1)%1}">${D[N[(i%8*2+(i>>3)*3+i%8*(i>>3)%3)%N.length]]}</i>`).join('');
+$$('.reel').forEach(r=>r.insertAdjacentHTML('afterbegin',D[r.dataset.d].replace('<svg','<svg aria-hidden="true"')));
+$('#serv').innerHTML=[0,1,2,3].map(i=>`<rect x="546" y="${62+i*52}" width="164" height="42" rx="8" fill="#1f1b18" stroke="#6a5f54" stroke-width="4"/>`+[0,1,2].map(k=>`<circle class="led" style="--n:${i*3+k*2}" cx="${568+k*15}" cy="${83+i*52}" r="4.5" fill="#ffe14a"/>`).join('')+`<path d="M640 ${76+i*52}v14M652 ${76+i*52}v14M664 ${76+i*52}v14M676 ${76+i*52}v14M688 ${76+i*52}v14" stroke="#5a5047" stroke-width="4"/>`).join('');
+if(quieto)$('.pul').remove();
+
+// La web de ejemplo, antes y después
+const web=v=>{$('#web').innerHTML=`<div class="wi ${v}"><strong>Publica sin perder el hilo</strong><em>Ritmo junta tus borradores, tu calendario y tus métricas.</em><u>Probar Ritmo</u><div><span><s></s>Borradores<small>Todo lo que tienes a medias, junto.</small></span><span><s></s>Calendario<small>Mira la semana de un vistazo.</small></span><span><s></s>Métricas<small>Qué ha funcionado y qué no.</small></span></div></div>`;$$('.elige button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+let turno=0;$$('.elige button').forEach(b=>b.onclick=()=>{turno++;$('#term').classList.add('fin');esc.textContent=Q;web(b.dataset.v)});
+const esc=$('#escribe'),Q=esc.textContent,espera=ms=>new Promise(r=>setTimeout(r,ms));web(quieto?'desp':'antes');
+if(!quieto){new IntersectionObserver(async(x,o)=>{if(!x[0].isIntersecting)return;o.disconnect();const yo=++turno,sigue=()=>yo===turno;web('antes');
+ for(let i=0;i<=Q.length&&sigue();i++){esc.textContent=Q.slice(0,i)+'▌';await espera(34)}if(!sigue())return;esc.textContent=Q;
+ for(const l of $$('#term .l')){await espera(l.matches('.me,.ma')?170:430);if(!sigue())return;l.classList.add('on')}await espera(350);if(sigue())web('desp')},{threshold:.45}).observe($('#term'))}
+
+// El punto: se posa en el título que estás leyendo; si no hay ninguno, en el logo
+if(!quieto){
+ const pt=$('#punto'),logo=$('[data-logo]'),pts=$$('.pt:not([data-logo])');let meta=null,dx=0,dy=0,ds=0,vx=0,vy=0,vs=0,ant=0,ux=0,uy=0,us=0;
+ const caja=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width]};
+ const paso=t=>{const h=innerHeight,dt=Math.min(.032,(t-ant)/1000||.016);ant=t;
+  const m=pts.filter(e=>{const y=e.getBoundingClientRect().top;return y>84&&y<h*.86}).pop()||logo,[x,y,s]=caja(m);
+  if(!meta){dy=-h*.9;vy=0}else if(m!==meta){dx=ux-x;dy=uy-y;ds=us-s}
+  meta=m;const K=95,F=13;for(let i=0;i<2;i++){const q=dt/2;vx+=(-K*dx-F*vx)*q;dx+=vx*q;vy+=(-K*dy-F*vy)*q;dy+=vy*q;vs+=(-K*ds-18*vs)*q;ds+=vs*q}
+  ux=x+dx;uy=y+dy;us=Math.max(3,s+ds);const v=Math.hypot(vx,vy),e=1+Math.min(.5,v/5200),a=v>40?Math.atan2(vy,vx):0;
+  pt.style.transform=`translate(${ux}px,${uy}px) rotate(${a}rad) scale(${us/100*e},${us/100/e}) rotate(${-a}rad)`;requestAnimationFrame(paso)};
+ (document.fonts?.ready||Promise.resolve()).then(()=>requestAnimationFrame(paso))}
+
+const peli=$('#peli'),v=peli.querySelector('video');$('#ver').onclick=()=>{peli.showModal();v.play().catch(()=>{})};peli.onclose=()=>v.pause();peli.onclick=e=>{if(e.target===peli)peli.close()};
+$('#copia').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#orden').textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('#orden'));b.textContent='Seleccionado'}setTimeout(()=>b.textContent='Copiar',1800)};
+}</script></body></html>

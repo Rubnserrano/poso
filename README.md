@@ -4,6 +4,8 @@
 
 [![Ver el vídeo de Poso, 43 segundos](docs/portada.jpg)](docs/poso.mp4)
 
+**[Prueba la demo](https://rubnserrano.github.io/poso/#demo)** sin instalar nada.
+
 <sub>Voz generada con IA (ElevenLabs).</sub>
 
 ## Empezar
